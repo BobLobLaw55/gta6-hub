@@ -4,406 +4,253 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feeling Sixy with my Clam</title>
-<meta name="claude:search" content="A GTA 6 story-mode companion: set your chapter and next mission, then get a spoiler-safe briefing, random things to do, finds by area, a chapter guide with missables and 100% checklists, a vehicle finder and a trophy checklist. Dark game-guide look with spoiler blur.">
+<meta name="claude:search" content="A GTA 6 story-mode companion app: set your chapter and next mission, then get an Up next card, things to grab before you move on, a random spoiler-free activity, finds by area, a story guide, a vehicle garage and a trophy checklist. Night-sunset game HUD look with a bottom tab bar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0c0b17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sixy Clam">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
+/* VOICE everyday, for play sessions
+   IDEA the in-game phone you check between missions: a HUD-style app with a bottom dock
+   PICTURE the Up next card, a Vice-sunset gradient with the mission number in huge display type
+   COLOUR night navy ground, sunset pink to orange gradient, teal for done, red for missables
+   TYPE Bebas Neue for numbers and headers + Inter for text
+   LAYOUT compact top bar, one column of cards and rows, fixed bottom tab bar on every size */
 :root {
-  /* Flat game-guide look: charcoal ground, warm off-white type, one hot-pink accent, rules instead of cards */
-  --ground: #121114;
-  --raise: #1b1a1f;
-  --line: #2c2a31;
-  --ink: #f3efe8;
-  --muted: #a39fa8;
-  --accent: #ff4f9a;
-  --good: #3ecf8e;
-  --warn: #f2c14e;
-  --bad: #ff6b5e;
-  --info: #6aa8ff;
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --narrow: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
-  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
+  --bg: #0c0b17; --bg2: #13121f; --card: #1a1928; --card2: #242336; --line: #2c2b40;
+  --ink: #f4f2fb; --soft: #cfccdd; --muted: #8f8ca6;
+  --pink: #ff3d8b; --orange: #ff9a3d; --violet: #7b5cff; --teal: #2de2c4; --red: #ff5a64; --gold: #ffcc4d; --blue: #5aa8ff;
+  --sunset: linear-gradient(135deg, #ff3d8b 0%, #ff6a5c 45%, #ff9a3d 100%);
+  --night: linear-gradient(160deg, #2a1240 0%, #160f2b 55%, #0c0b17 100%);
+  --display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body { background: var(--ground); color: var(--ink); font: 15px/1.55 var(--body); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; display: grid; gap: 22px; }
-header { display: grid; gap: 14px; }
-.hero { display: grid; }
-.hero img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 6px; background: var(--raise); }
-.hero .brand { padding: 16px 0 0; display: grid; gap: 6px; }
-h1 { font: 800 40px/1 var(--display); letter-spacing: -0.02em; margin: 0; color: var(--ink); text-wrap: balance; }
-h1 span { color: var(--accent); }
-.tagline { font: 500 14px/1.4 var(--body); color: var(--muted); max-width: 60ch; }
-.meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 2px 16px; border-top: 1px solid var(--line); padding-top: 12px; }
-.meta b { color: var(--ink); font-weight: 600; }
-.progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; color: var(--muted); }
-.progress b { color: var(--ink); font-weight: 600; }
-.progress .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--raise); }
-.progress button, .progress input { font: 600 14px var(--body); color: var(--ink); background: transparent; border: 0; height: 32px; }
-.progress button { width: 34px; cursor: pointer; }
-.progress button:hover { background: var(--line); }
-.progress input { width: 46px; text-align: center; font-variant-numeric: tabular-nums; border-left: 1px solid var(--line); border-right: 1px solid var(--line); -moz-appearance: textfield; }
-.progress input::-webkit-outer-spin-button, .progress input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.progress .next { display: grid; gap: 8px; width: 100%; }
-.progress .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.progress input.mname { width: auto; flex: 1 1 220px; min-width: 0; text-align: left; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--raise); }
-.progress .go { width: auto; padding: 0 14px; border: 1px solid var(--accent); border-radius: 4px; color: var(--ink); }
-.progress .found b { color: var(--accent); }
-.progress .msg { color: var(--warn); }
-.progress .clear { width: auto; padding: 0 10px; font-weight: 500; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; }
-main { display: grid; gap: 34px; }
-section { display: grid; gap: 4px; }
-h2 { font: 700 20px/1.1 var(--narrow); letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-h2 small { font: 500 13px var(--body); color: var(--muted); text-transform: none; letter-spacing: 0; }
-.items { list-style: none; margin: 0; padding: 0; display: grid; }
-.item { display: grid; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.item:last-child { border-bottom: 0; }
-.item .inner { display: grid; gap: 5px; }
-.item .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.item .title { font-weight: 700; font-size: 16px; line-height: 1.3; flex-basis: 100%; }
-.item p { margin: 0; color: var(--ink); max-width: 65ch; }
-.item .src { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-.pill { font: 700 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.pill.CONFIRMED { color: var(--good); }
-.pill.REPORTED { color: var(--info); }
-.pill.RUMOR { color: var(--warn); }
-.pill.WARNING { color: var(--bad); }
-.pill.status-working { color: var(--good); }
-.pill.status-patched { color: var(--muted); }
-.pill.status-unconfirmed { color: var(--warn); }
-.empty { color: var(--muted); font-size: 14px; margin: 0; padding: 12px 0; }
-.item.locked .inner { filter: blur(7px); user-select: none; pointer-events: none; }
-.item.locked.revealed .inner { filter: none; user-select: auto; pointer-events: auto; }
-.reveal { justify-self: start; font: 600 13px/1 var(--body); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; cursor: pointer; }
-.reveal:hover { border-color: var(--accent); }
-.reveal:focus-visible, .progress button:focus-visible, .progress input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.item.locked.revealed .reveal { display: none; }
-@media (prefers-reduced-motion: no-preference) { .item .inner { transition: filter .2s ease; } }
-.srcs { width: 100%; border-collapse: collapse; font-size: 13px; }
-.srcs th, .srcs td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.srcs th { color: var(--muted); font-weight: 500; font-size: 12px; }
-.srcs td.n { color: var(--muted); }
-.pill.st-ok { color: var(--good); } .pill.st-partial { color: var(--info); } .pill.st-failed { color: var(--bad); } .pill.st-blocked { color: var(--muted); }
-.tablewrap { overflow-x: auto; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: baseline; }
-footer { color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
-@media (max-width: 560px) { h1 { font-size: 32px; } }
-
-.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.draft { font: 600 13px/1.4 var(--body); color: var(--ground); background: var(--warn); padding: 8px 12px; border-radius: 4px; }
-.tabs { display: flex; gap: 0; border-bottom: 2px solid var(--ink); overflow-x: auto; scrollbar-width: none; }
-.tabs button { flex: 1 0 auto; font: 700 13px/1 var(--narrow); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: none; border: 0; padding: 12px 8px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
-.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
-.tabs.sub { border-bottom: 1px solid var(--line); }
-.tabs.sub button { font-size: 13px; padding: 10px 12px 8px; }
-.tabs.sub button[aria-selected=true] { border-bottom-width: 2px; margin-bottom: -1px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font: 600 13px/1 var(--body); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
-.chip[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-.chip small { color: var(--muted); font-weight: 500; margin-left: 4px; }
-.where { display: grid; gap: 10px; }
-.where .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.where input { flex: 1 1 240px; font: 500 16px var(--body); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 4px; height: 42px; padding: 0 12px; }
-.where button.go { font: 600 14px var(--body); color: var(--ink); background: transparent; border: 1px solid var(--accent); border-radius: 4px; padding: 0 16px; height: 42px; cursor: pointer; }
-.hint { color: var(--muted); font-size: 13px; margin: 0; }
-.mcard { border-bottom: 1px solid var(--line); padding: 14px 0; display: grid; gap: 8px; }
-.mcard .mh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.mcard .mn { font: 700 13px var(--narrow); color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.mcard .mt { font-weight: 700; font-size: 16px; flex-basis: 100%; }
-.mcard.cur { border-left: 3px solid var(--accent); padding-left: 12px; }
-.flag { font: 700 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 3px; }
-.flag.sb { background: color-mix(in srgb, var(--bad) 22%, transparent); color: var(--bad); }
-.flag.sa { background: color-mix(in srgb, var(--info) 22%, transparent); color: var(--info); }
-.flag.pro { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--good); }
-.mcard .note { margin: 0; font-size: 14px; max-width: 65ch; }
-.mcard .note b { color: var(--ink); }
-.mcard ul.pro { margin: 0; padding-left: 20px; font-size: 14px; }
-.mcard .empty { padding: 0; font-size: 13px; }
-.mcard .items .item { padding: 10px 0; }
-.group h3 { font: 700 14px var(--narrow); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 0; }
-.mlocked .minner { filter: blur(7px); user-select: none; pointer-events: none; }
-.mlocked.revealed .minner { filter: none; user-select: auto; pointer-events: auto; }
-.mlocked.revealed > .reveal { display: none; }
-.minner { display: grid; gap: 8px; }
-.gear { display: grid; gap: 0; margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 14px; background: var(--raise); }
-.gear h3 { font: 700 15px var(--narrow); text-transform: uppercase; letter-spacing: .04em; margin: 10px 0 2px; }
-.grow { display: grid; gap: 3px; padding: 10px 0; border-top: 1px solid var(--line); }
-.grow:first-of-type { border-top: 0; }
-.grow .gt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.grow .gn { font-weight: 700; font-size: 15px; }
-.grow .gw { margin: 0; font-size: 14px; color: var(--ink); max-width: 65ch; }
-.grow .gs { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.grow.glocked .gin { filter: blur(7px); user-select: none; pointer-events: none; }
-.grow.glocked.revealed .gin { filter: none; user-select: auto; pointer-events: auto; }
-.grow.glocked.revealed > .reveal { display: none; }
-.gin { display: grid; gap: 3px; }
-.flag.miss { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
-.vlist { border: 0; background: none; padding: 0; }
-.sur { display: grid; gap: 12px; padding-top: 14px; }
-.sur .card { border: 1px solid var(--accent); border-radius: 6px; padding: 4px 16px; background: var(--raise); }
-.sur .card .item { border: 0; }
-.sur .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.sur .btns button { font: 600 15px var(--body); height: 44px; padding: 0 18px; border-radius: 4px; cursor: pointer; }
-.sur .done { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
-.sur .again { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-.arch summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
-.arch ul { list-style: none; margin: 0; padding: 0; }
-.arch li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
-.arch li button { font: 600 13px var(--body); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
-.panel[hidden] { display: none !important; }
-/* Clean theme: calm charcoal, readable Inter body, items as soft cards, sentence-case labels, pill tabs */
-:root { --ground: #0f1115; --raise: #171a20; --raise2: #20242c; --line: #272b34; --ink: #eef0f3; --soft: #d3d7de; --muted: #969dab; --accent: #ff5c9e; --good: #4ade80; --warn: #fbbf24; --bad: #f87171; --info: #60a5fa; --body: "Inter", system-ui, -apple-system, sans-serif; }
-body { font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-.wrap { max-width: 720px; gap: 20px; padding-top: 16px; }
-.hero img { border-radius: 14px; }
-.hero .brand { padding-top: 18px; }
-h1 { font-size: 34px; }
-.tagline { font-size: 15px; }
-.meta { font-size: 13px; border-top: 0; padding-top: 0; }
-.progress { font-size: 15px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.progress input.mname, .progress .go, .progress .clear { height: 42px; font-size: 16px; border-radius: 8px; }
-.progress .clear { font-size: 14px; }
-main { gap: 0; }
-h2 { font: 650 20px/1.3 var(--body); text-transform: none; letter-spacing: -0.01em; border-bottom: 0; padding: 0; margin: 22px 0 10px; gap: 2px 10px; }
-h2 small { font-size: 14px; }
-section { gap: 0; }
-.items { gap: 10px; }
-.item, .item:last-child { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; gap: 8px; }
-.item .title { font-size: 17px; font-weight: 650; line-height: 1.35; }
-.item p { color: var(--soft); font-size: 15.5px; line-height: 1.6; }
-.item .src { gap: 4px 16px; }
-a { text-decoration: none; }
-a:hover { text-decoration: underline; }
-.pill { font: 600 12px/1 var(--body); letter-spacing: 0; text-transform: none; padding: 4px 8px; border-radius: 999px; background: var(--raise2); }
-.pill.CONFIRMED, .pill.status-working { background: color-mix(in srgb, var(--good) 16%, transparent); }
-.pill.REPORTED { background: color-mix(in srgb, var(--info) 16%, transparent); }
-.pill.RUMOR, .pill.status-unconfirmed { background: color-mix(in srgb, var(--warn) 16%, transparent); }
-.pill.WARNING { background: color-mix(in srgb, var(--bad) 16%, transparent); }
-.flag { font: 600 12px/1 var(--body); letter-spacing: 0; text-transform: none; padding: 4px 8px; border-radius: 999px; }
-.reveal { font: 600 14px/1 var(--body); padding: 10px 14px; border-radius: 8px; }
-.item.locked .inner, .mlocked .minner, .grow.glocked .gin { filter: blur(8px); opacity: .6; }
-.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ground); border-bottom: 1px solid var(--line); padding: 10px 0; gap: 6px; }
-.tabs button { flex: 0 0 auto; font: 600 14px/1 var(--body); text-transform: none; letter-spacing: 0; color: var(--muted); padding: 10px 14px; border: 0; border-radius: 999px; margin: 0; }
-.tabs button[aria-selected=true] { background: var(--ink); color: var(--ground); }
-.tabs.sub { position: static; border-bottom: 0; padding: 12px 0 0; }
-.tabs.sub button { font-size: 14px; padding: 9px 14px; background: var(--raise); }
-.tabs.sub button[aria-selected=true] { background: var(--raise2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--muted); margin: 0; }
-.chips { gap: 8px; padding-top: 14px; }
-.chip { font: 500 14px/1 var(--body); padding: 9px 13px; border-color: var(--line); }
-.chip[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent); color: var(--ink); }
-.where { padding-top: 16px; }
-.where input, .where button.go { height: 46px; border-radius: 8px; font-size: 16px; }
-.hint { font-size: 14px; }
-.group h3, .gear h3 { font: 650 16px var(--body); text-transform: none; letter-spacing: 0; color: var(--ink); margin: 20px 0 10px; }
-.gear { background: none; border: 0; padding: 0; gap: 10px; margin: 6px 0 0; }
-.grow, .grow:first-of-type { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.grow .gn { font-size: 17px; font-weight: 650; }
-.grow .gw { color: var(--soft); font-size: 15.5px; }
-.grow .gt { gap: 6px; }
-.mcard { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
-.mcard.cur { border: 1px solid var(--accent); padding-left: 16px; }
-.mcard .mn { font: 600 13px var(--body); text-transform: none; letter-spacing: 0; }
-.mcard .mt { font-size: 17px; font-weight: 650; }
-.mcard .note, .mcard ul.pro { color: var(--soft); font-size: 15px; }
-.mcard .items .item { background: var(--raise2); border-color: transparent; }
-.sur .card { border-radius: 14px; padding: 4px; }
-.sur .card .item { background: transparent; border: 0; }
-.sur .btns button { border-radius: 10px; height: 48px; }
-.arch li { font-size: 15px; }
-.draft { border-radius: 8px; font-size: 14px; }
-footer { border-top: 0; font-size: 13px; padding-top: 24px; }
-/* Modern pass: centred headings, wrapping tab rows, vehicle tiles */
-.tabs { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; overflow: visible; border-bottom: 0; padding: 4px 0 0; }
-.tabs button, .tabs.sub button { flex: 0 0 auto; white-space: nowrap; padding: 11px 18px; background: var(--raise); border: 1px solid var(--line); }
-.tabs button[aria-selected=true] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-.tabs.sub { padding-top: 16px; }
-.tabs.sub button[aria-selected=true] { background: color-mix(in srgb, var(--accent) 16%, var(--raise)); border-color: var(--accent); color: var(--ink); box-shadow: none; }
-.hero .brand, .tagline { text-align: center; justify-items: center; }
-h1 { font-size: clamp(32px, 7vw, 44px); line-height: 1.05; }
-.tagline { margin: 0 auto; }
-.meta { justify-content: center; }
-.progress { text-align: center; justify-content: center; }
-.progress .next { justify-items: center; }
-.progress .row { justify-content: center; width: 100%; }
-.draft { text-align: center; }
-h2 { flex-direction: column; align-items: center; text-align: center; margin: 30px 0 14px; font-size: 22px; }
-.group h3, .gear h3 { text-align: center; font-size: 17px; }
-.chips { justify-content: center; }
-.where { justify-items: center; text-align: center; }
-.where .row { width: 100%; justify-content: center; }
-.hint { text-align: center; }
-.sur .btns { justify-content: center; }
-footer { text-align: center; }
-.vtile { margin: -14px -16px 6px; height: 120px; border-radius: 12px 12px 0 0; background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--accent) 28%, var(--raise2)) 0%, var(--raise2) 60%, var(--raise) 100%); display: grid; place-items: center; overflow: hidden; }
-.vtile svg { width: 62%; max-width: 230px; height: auto; fill: var(--soft); opacity: .92; }
-.vtile svg .w { fill: var(--raise); stroke: var(--soft); stroke-width: 3; }
-.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
-.vgrid .grow { margin: 0; }
-.progress input.mname { flex: 1 1 150px; max-width: 360px; }
-/* Landing + popped progress */
-.landing { display: grid; gap: 8px; }
-.start { display: grid; gap: 16px; justify-items: center; text-align: center; padding: 26px 20px 22px; border-radius: 18px; border: 2px solid transparent; background: linear-gradient(var(--raise), var(--raise)) padding-box, linear-gradient(135deg, var(--accent), #ffb86b 55%, #8b7bff) border-box; box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--accent) 55%, transparent); }
-.start h2 { margin: 0; font-size: 24px; }
-.start .field { display: grid; gap: 8px; width: 100%; max-width: 440px; justify-items: center; }
-.start .lab { font-weight: 650; font-size: 15px; }
-.start .chips { padding-top: 0; }
-.start .chip[aria-checked=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.start input { width: 100%; height: 50px; font: 500 16px var(--body); color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; text-align: center; }
-.start input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.start .msg { color: var(--warn); margin: 0; }
-.start .big { width: 100%; max-width: 440px; height: 52px; font: 700 17px var(--body); color: #fff; background: var(--accent); border: 0; border-radius: 12px; cursor: pointer; }
-.start .skip { font: 500 14px var(--body); color: var(--muted); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
-.freehead h2 { margin-bottom: 0; }
-.subh { font: 650 17px var(--body); text-align: center; margin: 22px 0 12px; }
-.progress#progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 16px 18px; border-radius: 16px; border: 2px solid transparent; background: linear-gradient(var(--raise), var(--raise)) padding-box, linear-gradient(135deg, var(--accent), #ffb86b 55%, #8b7bff) border-box; box-shadow: 0 14px 40px -18px color-mix(in srgb, var(--accent) 60%, transparent); margin-bottom: 8px; }
-.pbar { display: grid; gap: 2px; }
-.plab { font-size: 13px; color: var(--muted); }
-.pnow { font: 750 22px/1.15 var(--body); color: var(--ink); }
-.pnow em { font-style: normal; font-weight: 500; font-size: 15px; color: var(--accent); margin-left: 6px; }
-.pname { font-size: 14px; color: var(--soft); }
-.change { flex: none; font: 600 14px var(--body); color: var(--ink); background: var(--raise2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 16px; cursor: pointer; }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); }
+body { color: var(--ink); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--pink); text-decoration: none; }
 [hidden] { display: none !important; }
-#l-free .vgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 1fr)); gap: 10px; }
-#l-free .vtile { height: 78px; }
-#l-free .grow { padding: 12px 12px; }
-#l-free .vtile { margin: -12px -12px 4px; }
-#l-free .grow .gw { font-size: 14px; }
-#l-free .grow .gn { font-size: 15.5px; }
-.progress .change { width: auto; height: auto; background: var(--raise2); border: 1px solid var(--line); }
-.progress .change:hover { background: var(--line); }
-.grow, .gin { align-content: start; }
-/* Briefing */
-.ptop { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
-.progress#progress { flex-direction: column; align-items: stretch; }
-.segs { display: flex; gap: 4px; height: 10px; width: 100%; margin-top: 4px; }
-.seg { background: var(--raise2); border-radius: 999px; overflow: hidden; min-width: 8px; }
-.seg i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #ffb86b); border-radius: 999px; }
-.seg.now { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
-.pfoot { font-size: 13px; color: var(--muted); }
-.brief { display: grid; gap: 14px; margin: 6px 0 18px; }
-.bcard { background: var(--raise); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
-.bh { display: grid; justify-items: center; gap: 2px; text-align: center; }
-.bh h3 { margin: 0; font: 700 19px var(--body); }
-.bh span { font-size: 13px; color: var(--muted); }
-.bcard .item, .bcard .item:last-child, .bcard .grow, .bcard .mcard { background: var(--raise2); border-color: transparent; }
-.bcard .mcard { margin-top: 0; }
-.bcard .mcard .items .item { background: var(--raise); }
-.bcard .sp { margin-top: 10px; }
-.got { justify-self: start; margin-top: 8px; font: 600 14px var(--body); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-.got.on { background: color-mix(in srgb, var(--good) 20%, var(--raise)); border-color: var(--good); }
-.bcard .sur { padding-top: 0; }
-.fresh .item p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.fresh .item.open p { display: block; }
-.fresh .item { cursor: pointer; }
-.fresh .hint { margin-top: 8px; font-size: 13px; }
-#tabs { margin-bottom: 14px; }
-.home { justify-self: center; display: block; margin: 0 auto 4px; font: 600 14px var(--body); color: var(--muted); background: none; border: 0; padding: 8px 12px; cursor: pointer; }
-.home:hover { color: var(--ink); }
-.trohead { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 18px; background: var(--raise); border: 1px solid var(--line); border-radius: 16px; margin-top: 4px; }
-.trohead .segs { max-width: 420px; }
-.pill.grade-platinum { background: color-mix(in srgb, #b9c7ff 22%, transparent); color: #c9d4ff; text-transform: capitalize; }
-.pill.grade-gold { background: color-mix(in srgb, #f5c542 22%, transparent); color: #f5c542; text-transform: capitalize; }
-.pill.grade-silver { background: color-mix(in srgb, #cfd6df 18%, transparent); color: #d6dde6; text-transform: capitalize; }
-.pill.grade-bronze { background: color-mix(in srgb, #d48b5c 22%, transparent); color: #e0a07a; text-transform: capitalize; }
-.srcs td, .srcs th { padding: 10px 10px 10px 0; }
-.selwrap { width: 100%; max-width: 440px; position: relative; }
-.selwrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-#w-sel { width: 100%; height: 50px; appearance: none; -webkit-appearance: none; font: 500 16px var(--body); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 0 44px 0 16px; cursor: pointer; }
-#w-sel:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-#w-sel option { background: var(--raise); color: var(--ink); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) calc(96px + var(--safe-b)) max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- landing ---------- */
+.land-hero { position: relative; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+.land-hero img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 35% 40%; }
+.land-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,11,23,0) 35%, rgba(12,11,23,.85) 78%, var(--bg) 100%); }
+.land-title { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 1; text-align: center; padding: 0 16px; }
+.land-title h1 { margin: 0; font: 400 clamp(46px, 13vw, 76px)/.88 var(--display); letter-spacing: .01em; }
+.land-title h1 span { background: var(--sunset); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.land-title p { margin: 8px 0 0; color: var(--soft); font-size: 14px; }
+.start { margin-top: 18px; background: var(--card); border-radius: 20px; padding: 20px 18px; display: grid; gap: 16px; border: 1px solid var(--line); box-shadow: 0 20px 60px -30px rgba(255,61,139,.6); }
+.start h2 { margin: 0; font: 400 30px/1 var(--display); letter-spacing: .02em; text-align: center; }
+.lab { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.field { display: grid; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--card2); border-radius: 999px; padding: 9px 14px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.chip[aria-pressed=true] { background: var(--sunset); border-color: transparent; color: #fff; }
+.inp { width: 100%; height: 50px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font: 500 16px var(--body); padding: 0 14px; }
+.inp:focus, select.inp:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+.cta { height: 54px; border: 0; border-radius: 14px; background: var(--sunset); color: #fff; font: 400 24px/1 var(--display); letter-spacing: .06em; box-shadow: 0 10px 30px -12px rgba(255,61,139,.8); }
+.ghost { background: none; border: 0; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+.msg { color: var(--gold); margin: 0; font-size: 14px; }
+
+/* ---------- app shell ---------- */
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 0 10px; background: rgba(12,11,23,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-bottom: 1px solid rgba(255,255,255,.05); }
+.av { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; object-position: 38% 45%; flex: none; box-shadow: 0 0 0 2px rgba(255,61,139,.6); }
+.brand { flex: 1; display: grid; line-height: 1.1; }
+.brand b { font: 400 22px/1 var(--display); letter-spacing: .03em; }
+.brand small { color: var(--muted); font-size: 12px; }
+.pchip { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 13px; }
+.pchip i { font-style: normal; color: var(--pink); }
+.iconbtn { flex: none; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; position: relative; }
+.iconbtn svg { width: 20px; height: 20px; }
+.dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 2px var(--card); }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(19,18,31,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + var(--safe-b)) max(8px, env(safe-area-inset-right, 0px)); }
+.tabbar .in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.tabbar button { background: none; border: 0; display: grid; justify-items: center; gap: 3px; padding: 6px 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+.tabbar svg { width: 24px; height: 24px; }
+.tabbar button[aria-current=page] { color: var(--ink); }
+.tabbar button[aria-current=page] svg { color: var(--pink); filter: drop-shadow(0 0 8px rgba(255,61,139,.6)); }
+.view { display: grid; gap: 22px; padding-top: 16px; }
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 0 -10px; }
+.sh h2 { margin: 0; font: 400 26px/1 var(--display); letter-spacing: .03em; }
+.sh small, .sh a { color: var(--muted); font-size: 13px; }
+.sh a { color: var(--pink); font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+
+/* ---------- up next card ---------- */
+.next { position: relative; overflow: hidden; border-radius: 24px; padding: 20px; background: var(--night); border: 1px solid rgba(255,255,255,.06); display: grid; gap: 14px; }
+.next::before { content: ""; position: absolute; width: 340px; height: 340px; right: -120px; top: -150px; border-radius: 50%; background: radial-gradient(circle, rgba(255,106,92,.55), rgba(255,61,139,.15) 55%, transparent 70%); pointer-events: none; }
+.next .row1 { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kick { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.big { font: 400 clamp(56px, 17vw, 84px)/.85 var(--display); letter-spacing: .01em; margin-top: 4px; }
+.mname { font-size: 17px; font-weight: 700; margin-top: 6px; }
+.ring { flex: none; width: 92px; height: 92px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 28px/1 var(--display); }
+.ring b small { display: block; font: 600 10px var(--body); color: var(--muted); letter-spacing: .08em; text-align: center; }
+.chapbar { position: relative; display: flex; gap: 4px; height: 8px; }
+.chapbar span { background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden; }
+.chapbar i { display: block; height: 100%; background: var(--sunset); border-radius: 99px; }
+.chapbar span.now { box-shadow: 0 0 0 2px rgba(255,154,61,.55); }
+.chaplab { position: relative; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: -6px; }
+.flags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+.flag { font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.08); }
+.flag.red { background: rgba(255,90,100,.18); color: #ff8b92; }
+.flag.blue { background: rgba(90,168,255,.18); color: #9ccaff; }
+.flag.teal { background: rgba(45,226,196,.16); color: var(--teal); }
+.flag.gold { background: rgba(255,204,77,.16); color: var(--gold); }
+.guide { position: relative; background: rgba(0,0,0,.25); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; color: var(--soft); }
+.guide b { color: var(--ink); }
+.guide ul { margin: 0; padding-left: 18px; }
+.next .acts { position: relative; display: flex; gap: 8px; }
+.btn { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+.btn.hot { background: var(--sunset); border-color: transparent; color: #fff; }
+
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 2px; text-align: left; }
+.stat b { font: 400 30px/1 var(--display); }
+.stat b small { font-size: 18px; color: var(--muted); }
+.stat span { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* ---------- carousel + gear cards ---------- */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 2px max(16px, env(safe-area-inset-left, 0px)) 8px; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+@media (min-width: 560px) { .rail { grid-auto-columns: 46%; } }
+.gcard { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; position: relative; }
+.gcard.got { border-color: rgba(45,226,196,.5); }
+.gart { height: 108px; display: grid; place-items: center; background: radial-gradient(120% 100% at 50% 110%, rgba(255,106,92,.55), rgba(123,92,255,.18) 55%, transparent 75%), var(--card2); position: relative; }
+.gart svg { width: 64%; max-width: 200px; fill: #e9e6f5; }
+.gart svg .w { fill: var(--card2); stroke: #e9e6f5; stroke-width: 3; }
+.gart .tp { position: absolute; left: 10px; top: 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); background: rgba(0,0,0,.35); padding: 4px 8px; border-radius: 99px; }
+.gbody { padding: 12px 14px 14px; display: grid; gap: 6px; align-content: start; }
+.gname { font-weight: 800; font-size: 16px; line-height: 1.25; }
+.gwhere { color: var(--soft); font-size: 13.5px; }
+.gwhere b { color: var(--ink); }
+.gfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.gfoot a { font-size: 12.5px; font-weight: 600; }
+.check { margin-left: auto; border: 1px solid var(--line); background: var(--card2); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+.check.on { background: rgba(45,226,196,.16); border-color: var(--teal); color: var(--teal); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.lockwrap { position: relative; }
+.lockwrap > .cover { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; border: 0; border-radius: 18px; background: rgba(12,11,23,.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--ink); font-weight: 700; font-size: 14px; padding: 12px; text-align: center; }
+
+/* ---------- rows ---------- */
+.list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.list > li + li { border-top: 1px solid var(--line); }
+.rh { width: 100%; background: none; border: 0; display: grid; grid-template-columns: 40px 1fr 16px; gap: 12px; align-items: center; padding: 12px 14px; text-align: left; }
+.ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card2); }
+.ic svg { width: 21px; height: 21px; }
+.k-mission .ic { color: var(--orange); background: rgba(255,154,61,.14); }
+.k-side .ic { color: var(--pink); background: rgba(255,61,139,.14); }
+.k-vehicle .ic { color: var(--blue); background: rgba(90,168,255,.14); }
+.k-money .ic { color: var(--teal); background: rgba(45,226,196,.14); }
+.k-secret .ic { color: var(--violet); background: rgba(123,92,255,.18); }
+.k-glitch .ic { color: var(--gold); background: rgba(255,204,77,.14); }
+.warn .ic { color: var(--red); background: rgba(255,90,100,.16); }
+.rt { display: grid; gap: 2px; }
+.rt b { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.rt small { color: var(--muted); font-size: 12.5px; }
+.rt small .w { color: #ff8b92; font-weight: 700; }
+.chev { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); justify-self: center; transition: transform .2s; }
+li.open .chev { transform: rotate(225deg); }
+.rb { display: none; padding: 0 14px 14px 66px; color: var(--soft); font-size: 14.5px; }
+li.open .rb { display: grid; gap: 8px; }
+.rb p { margin: 0; }
+.src { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; font-weight: 600; }
+.src span { color: var(--muted); font-weight: 500; }
+li.locked .rt b { filter: blur(7px); user-select: none; }
+li.locked .rt small { color: var(--orange); }
+.empty { color: var(--muted); padding: 16px; margin: 0; font-size: 14px; text-align: center; }
+
+/* ---------- surprise ---------- */
+.sur { border-radius: 22px; padding: 2px; background: var(--sunset); }
+.sur > div { background: var(--card); border-radius: 20px; padding: 16px; display: grid; gap: 12px; }
+.sur .kick { color: var(--pink); }
+.sur h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+.sur p { margin: 0; color: var(--soft); font-size: 14.5px; }
+.sur .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.sur .acts .btn { flex: 1; text-align: center; }
+
+/* ---------- segmented, search, trophies ---------- */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px; gap: 4px; }
+.seg button { border: 0; background: none; border-radius: 10px; padding: 10px 6px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.seg button[aria-pressed=true] { background: var(--card2); color: var(--ink); box-shadow: inset 0 -2px 0 var(--pink); }
+.selwrap { position: relative; }
+.selwrap::after { content: ""; position: absolute; right: 18px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+select.inp { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer; }
+.tro-head { display: flex; align-items: center; gap: 16px; background: var(--night); border-radius: 22px; padding: 18px; border: 1px solid rgba(255,255,255,.06); }
+.tro-head .ring { width: 84px; height: 84px; }
+.tg { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.tg.platinum { background: #c9d4ff; } .tg.gold { background: var(--gold); } .tg.silver { background: #cfd6df; } .tg.bronze { background: #d48b5c; }
+li.have .rt b { color: var(--teal); }
+.arch summary { cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14px; padding: 6px 0; }
+.arch li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; font-size: 14px; }
+.arch li button { border: 1px solid var(--line); background: var(--card2); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.srcs { width: 100%; border-collapse: collapse; font-size: 13px; }
+.srcs td, .srcs th { text-align: left; padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.srcs th { color: var(--muted); font-weight: 600; border-top: 0; }
+.ok { color: var(--teal); } .partial { color: var(--blue); } .failed { color: var(--red); } .blocked { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .view { animation: in .25s ease; } @keyframes in { from { opacity: 0; transform: translateY(6px); } } }
+.grid2.tight { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+.tight .gart { height: 78px; }
+.tight .gart svg { width: 70%; }
+.tight .gbody { padding: 10px 11px 12px; gap: 5px; }
+.tight .gname { font-size: 14.5px; }
+.tight .gwhere { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tight .gfoot a { display: none; }
+.tight .check { margin-left: 0; width: 100%; }
+.tight .flag { font-size: 11px; }
+.rail.tight { grid-auto-columns: 46%; }
+@media (min-width: 560px) { .rail.tight { grid-auto-columns: 30%; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="hero">
-      <img src="banner-bong.jpg" width="1672" height="836" alt="A woman in a bikini lounging with a clam in gold sunglasses and a gold chain, surrounded by whiskey, energy drinks and snacks, with burning cars and a crashed plane on a sunset beach behind them">
-      <div class="brand">
-        <h1>Feeling Sixy <span>with my Clam</span></h1>
-        <span class="tagline">GTA 6 story-mode finds, glitches, missables and patches. Checked every 4 hours.</span>
-      </div>
-    </div>
-    <div class="meta" id="meta"></div>
-  </header>
 
-  <section class="landing" id="landing" hidden>
+  <section id="landing" hidden>
+    <div class="land-hero">
+      <img src="banner-bong.jpg" alt="A woman in a bikini lounging with a clam in gold sunglasses and a gold chain, surrounded by whiskey, energy drinks and snacks, with burning cars and a crashed plane on a sunset beach behind them">
+      <div class="land-title"><h1>Feeling Sixy<br><span>with my Clam</span></h1><p>Your GTA 6 co-pilot. Spoiler-safe, updated every 4 hours.</p></div>
+    </div>
     <form class="start" id="l-form">
       <h2>Where are you in the story?</h2>
-      <p class="hint">Set it once. Anything you haven't reached stays blurred, for you and nobody else.</p>
-      <div class="field"><span class="lab">Chapter</span><div class="chips" id="l-ch" role="radiogroup" aria-label="Chapter"></div></div>
-      <div class="field"><label class="lab" for="l-m">Next mission</label><input id="l-m" type="text" autocomplete="off" spellcheck="false" placeholder="Its name or number, as it shows in the game"><span class="hint">Leave it blank to start from the top of the chapter.</span></div>
+      <div class="field"><span class="lab">Chapter</span><div class="chips" id="l-ch"></div></div>
+      <div class="field"><label class="lab" for="l-m">Next mission (optional)</label><input class="inp" id="l-m" type="text" autocomplete="off" spellcheck="false" placeholder="Name or number, as the game shows it"></div>
       <p class="msg" id="l-msg" hidden></p>
-      <button class="go big" type="submit">Let's go</button>
-      <button type="button" class="skip" id="l-skip">Just go, keep all spoilers blurred</button>
+      <button class="cta" type="submit">Let's go</button>
+      <button class="ghost" type="button" id="l-skip">Skip, keep every spoiler hidden</button>
     </form>
-    <div id="l-free"></div>
   </section>
 
-  <div id="app-wrap" hidden>
-  <nav class="tabs" role="tablist" id="tabs">
-    <button role="tab" id="t-sur" data-tab="sur">Surprise me</button>
-    <button role="tab" id="t-near" data-tab="near">Near me</button>
-    <button role="tab" id="t-chapter" data-tab="chapter">By chapter</button>
-    <button role="tab" id="t-veh" data-tab="veh">Vehicles</button>
-    <button role="tab" id="t-tro" data-tab="tro">Trophies</button>
-    <button role="tab" id="t-feed" data-tab="feed">Feed</button>
-  </nav>
-  <div class="progress" id="progress"></div>
-  <div id="brief"></div>
-  <button type="button" class="home" id="home" hidden>← Back to your briefing</button>
-
-  <main>
-    <section class="panel" id="p-sur" role="tabpanel">
-      <div id="s-out"></div>
-    </section>
-
-    <section class="panel" id="p-near" role="tabpanel">
-      <form class="where" id="w-form">
-        <label for="w-sel"><b>Where are you in Leonida?</b></label>
-        <div class="selwrap"><select id="w-sel"></select></div>
-        <p class="hint" id="w-msg">Numbers show how many finds are tagged in each area.</p>
-      </form>
-      <div id="w-out"></div>
-    </section>
-
-    <section class="panel" id="p-chapter" role="tabpanel">
-      <div class="chips" id="c-chips"></div>
-      <div id="c-gear"></div>
-      <nav class="tabs sub" role="tablist" id="subtabs">
-        <button role="tab" data-sub="missions">Missions</button>
-        <button role="tab" data-sub="side">Don't miss</button>
-      </nav>
-      <div id="c-out"></div>
-    </section>
-
-    <section class="panel" id="p-veh" role="tabpanel">
-      <form class="where" id="v-form">
-        <label for="v-q"><b>Which vehicle do you want?</b></label>
-        <div class="row"><input id="v-q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Itali, tank, bulletproof"><button class="go" type="submit">Find it</button></div>
-        <p class="hint" id="v-msg">Type a name or nickname, or browse the full list below.</p>
-      </form>
-      <div id="v-out"></div>
-    </section>
-
-    <section class="panel" id="p-tro" role="tabpanel"><div id="t-out"></div></section>
-
-    <section class="panel" id="p-feed" role="tabpanel"><div id="f-out" style="display:grid;gap:34px"></div></section>
-  </main>
+  <div id="app" hidden>
+    <header class="top">
+      <img class="av" src="banner-bong.jpg" alt="">
+      <div class="brand"><b>Sixy Clam</b><small id="scan"></small></div>
+      <button class="pchip" id="pchip" type="button"></button>
+      <button class="iconbtn" id="newsbtn" type="button" aria-label="News and patches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span class="dot" id="newsdot" hidden></span></button>
+    </header>
+    <main>
+      <section class="view" id="v-home"></section>
+      <section class="view" id="v-near" hidden></section>
+      <section class="view" id="v-story" hidden></section>
+      <section class="view" id="v-garage" hidden></section>
+      <section class="view" id="v-tro" hidden></section>
+      <section class="view" id="v-news" hidden></section>
+    </main>
+    <nav class="tabbar" aria-label="Sections"><div class="in" id="tabbar"></div></nav>
   </div>
-  <footer>Story mode only. Set the mission you're about to play; anything tied to a later mission stays blurred until you tap it. Your progress is saved on this device only.</footer>
 </div>
 
 <script id="data" type="application/json">
@@ -4301,360 +4148,326 @@ footer { text-align: center; }
   const d = JSON.parse(document.getElementById('data').textContent);
   const M = JSON.parse(document.getElementById('missions').textContent);
   const SECS = ['whatsNew','trending','openWorldTips','glitches','missionBranches','missables'];
-  const ALL = [];
-  SECS.forEach(k => (d[k] || []).forEach(x => { if (ALL.indexOf(x) < 0) ALL.push(x); }));
-  const CHAPTERS = ['Prologue','Chapter 1','Chapter 2','Chapter 3','Chapter 4','Chapter 5'];
-  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+  const ALL = []; SECS.forEach(k => (d[k] || []).forEach(x => { if (!ALL.includes(x)) ALL.push(x); }));
+  const G = d.gear || [], TRO = d.trophies || [], AREAS = d.areas || [], GUIDE = d.missionGuide || {};
+  const CH = ['Prologue','Chapter 1','Chapter 2','Chapter 3','Chapter 4','Chapter 5'];
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+  const jget = (k, f) => { try { return JSON.parse(store.get(k)) || f; } catch (e) { return f; } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+  const safe = u => /^https?:\/\//i.test(u || '') ? u : '#';
   const norm = s => String(s || '').toLowerCase().replace(/[‘’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  const fmt = iso => { const t = new Date(iso); return isNaN(t) ? esc(iso) : t.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET'; };
   const mission = n => M.find(m => m.n === n) || null;
+  const mname = m => m.t.split(' (')[0];
+  const chIdx = c => CH.indexOf(c);
 
   let nextM = parseInt(store.get('sixyclam-next-mission'), 10); if (!(nextM >= 1)) nextM = null;
-  let tab = null, sub = store.get('draft-sub') || 'missions';
-  let chap = nextM ? (mission(nextM) || {}).ch || 'Chapter 1' : 'Chapter 1';
-  let area = null, pmsg = '';
+  let chOnly = store.get('sixyclam-chapter-only') === '1';
+  let entered = !!nextM || store.get('sixyclam-skip') === '1';
+  let done = jget('sixyclam-done', []), owned = jget('sixyclam-trophies', []);
+  const prevVisit = store.get('sixyclam-last-visit'); store.set('sixyclam-last-visit', d.lastUpdated);
+  let lch = nextM ? mission(nextM).ch : 'Chapter 1';
+  let area = store.get('sixyclam-area'); if (!AREAS.some(a => a[0] === area)) area = null;
+  let storyCh = nextM ? mission(nextM).ch : 'Chapter 1', storySub = 'missions', gq = '', gfilter = 'all';
+  const curCh = () => nextM ? mission(nextM).ch : null;
+  const saveDone = () => store.set('sixyclam-done', JSON.stringify(done));
+  const keyOf = x => x.name || x.title;
 
-  const chIdx = c => CHAPTERS.indexOf(c);
   const locked = x => {
     if (typeof x.afterMission === 'number') return nextM === null || x.afterMission > nextM;
     if (!x.spoiler) return false;
-    if (x.chapter && nextM) return chIdx(x.chapter) > chIdx(mission(nextM).ch);
+    if (x.chapter && nextM) return chIdx(x.chapter) > chIdx(curCh());
     return true;
   };
-  function item(x) {
-    const tag = ['CONFIRMED','REPORTED','RUMOR','WARNING'].includes(x.tag) ? x.tag : 'REPORTED';
-    let extra = '';
-    if (x.status) extra += '<span class="pill status-' + esc(x.status) + '">' + esc(x.status) + '</span>';
-    if (typeof x.afterMission === 'number') extra += '<span class="pill">After mission ' + esc(x.afterMission) + '</span>';
-    else if (x.chapter) extra += '<span class="pill">' + esc(x.chapter) + '</span>';
-    let src = (x.sources || []).map(s => '<a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>').join('');
-    if (x.walkthrough) src += '<a href="' + esc(safeUrl(x.walkthrough)) + '" target="_blank" rel="noopener">Walkthrough video</a>';
-    const L = locked(x);
-    const inner = '<div class="inner"' + (L ? ' aria-hidden="true"' : '') + '><div class="top"><span class="pill ' + tag + '">' + (tag === 'WARNING' ? 'Heads up' : tag) + '</span>' + extra + '<span class="title">' + esc(x.title) + '</span></div>' + (x.body ? '<p>' + esc(x.body) + '</p>' : '') + '<div class="src">' + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + src + '</div></div>';
-    if (!L) return '<li class="item">' + inner + '</li>';
-    const lab = typeof x.afterMission === 'number' ? 'Spoiler: after story mission ' + x.afterMission + '. Tap to show' : 'Spoiler. Tap to show';
-    return '<li class="item locked"><button type="button" class="reveal">' + esc(lab) + '</button>' + inner + '</li>';
-  }
-  const list = (arr, empty) => arr && arr.length ? '<ul class="items">' + arr.map(item).join('') + '</ul>' : '<p class="empty">' + esc(empty) + '</p>';
-  const section = (t, n, inner) => '<section><h2>' + esc(t) + (n ? ' <small>' + esc(n) + '</small>' : '') + '</h2>' + inner + '</section>';
-  const warnFirst = (a, b) => (b.tag === 'WARNING') - (a.tag === 'WARNING');
+  const gone = x => x.missable && x.chapter && nextM && chIdx(x.chapter) < chIdx(curCh());
 
-  let entered = !!nextM || store.get('sixyclam-skip') === '1';
-  let chOnly = store.get('sixyclam-chapter-only') === '1';
-  const prevVisit = store.get('sixyclam-last-visit');
-  store.set('sixyclam-last-visit', d.lastUpdated);
-  let lch = nextM ? mission(nextM).ch : 'Chapter 1';
-  function show() {
-    document.getElementById('landing').hidden = entered;
-    document.getElementById('app-wrap').hidden = !entered;
+  // ---------- icons ----------
+  const I = {
+    mission: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    side: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    vehicle: '<path d="M4 16v-3l2-5h12l2 5v3"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/>',
+    money: '<path d="M12 3v18"/><path d="M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3.2 4.5 1.6 4.5 3.3-2 3-4.5 3-4.5-1.3-4.5-3"/>',
+    secret: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    glitch: '<path d="M8 8V6a4 4 0 0 1 8 0v2"/><rect x="6" y="8" width="12" height="12" rx="6"/><path d="M12 12v4M3 12h3M18 12h3M4 19l3-2M20 19l-3-2M4 5l3 3M20 5l-3 3"/>',
+    home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    near: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    story: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+    garage: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/>',
+    tro: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>'
+  };
+  const icon = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (I[k] || I.secret) + '</svg>';
+  const ART = {
+    car: '<svg viewBox="0 0 120 50"><path d="M6 36 L8 28 Q10 23 18 21 L36 18 Q46 9 60 8 L76 8 Q88 9 96 17 L108 21 Q115 24 115 31 L114 36 Z"/><circle class="w" cx="30" cy="37" r="8"/><circle class="w" cx="92" cy="37" r="8"/></svg>',
+    bike: '<svg viewBox="0 0 120 50"><path d="M30 34 L48 18 L70 18 L78 12 L86 12 L82 20 L92 34 Z"/><path d="M50 16 L60 8 L72 10 L66 18 Z"/><circle class="w" cx="28" cy="36" r="10"/><circle class="w" cx="94" cy="36" r="10"/></svg>',
+    boat: '<svg viewBox="0 0 120 50"><path d="M44 26 L50 12 L82 12 L90 26 Z"/><path d="M4 26 L116 26 L102 42 L16 42 Z"/></svg>',
+    heli: '<svg viewBox="0 0 120 50"><rect x="14" y="5" width="92" height="3" rx="1.5"/><rect x="58" y="7" width="4" height="8"/><path d="M36 30 Q36 15 56 15 L72 15 Q84 16 86 28 L86 34 L44 34 Q36 34 36 30 Z"/><path d="M84 22 L114 20 L114 26 L86 30 Z"/><rect x="40" y="38" width="46" height="3" rx="1.5"/></svg>',
+    tank: '<svg viewBox="0 0 120 50"><rect x="62" y="14" width="52" height="5" rx="2"/><path d="M34 24 L40 12 L70 12 L76 24 Z"/><path d="M12 24 L108 24 L112 32 L8 32 Z"/><rect class="w" x="10" y="33" width="100" height="12" rx="6"/></svg>',
+    weapon: '<svg viewBox="0 0 120 50"><path d="M8 18 H88 L96 14 H112 V24 H70 L64 40 H48 L54 24 H8 Z"/></svg>',
+    item: '<svg viewBox="0 0 120 50"><circle cx="60" cy="25" r="16"/><rect x="54" y="2" width="12" height="9" rx="2"/><rect x="54" y="39" width="12" height="9" rx="2"/></svg>'
+  };
+
+  // ---------- components ----------
+  const tagWord = x => x.tag === 'WARNING' ? '<span class="w">Heads up</span>' : x.tag === 'CONFIRMED' ? 'Confirmed' : x.tag === 'RUMOR' ? 'Rumor' : 'Reported';
+  function meta(x) {
+    const bits = [tagWord(x)];
+    if ((x.areas || []).length) bits.push(esc(x.areas[0]));
+    if (typeof x.afterMission === 'number') bits.push('After mission ' + x.afterMission); else if (x.chapter) bits.push(esc(x.chapter));
+    if (x.status) bits.push(esc(x.status));
+    return bits.join(' · ');
   }
-  function renderProgress() {
+  function row(x) {
+    const L = locked(x), k = x.kind || 'secret';
+    const src = (x.sources || []).map(s => '<a href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>').join('') + (x.walkthrough ? '<a href="' + esc(safe(x.walkthrough)) + '" target="_blank" rel="noopener">Walkthrough video</a>' : '');
+    const lockMsg = typeof x.afterMission === 'number' ? 'After mission ' + x.afterMission + ' · tap to reveal' : 'Spoiler · tap to reveal';
+    return '<li class="k-' + esc(k) + (x.tag === 'WARNING' ? ' warn' : '') + (L ? ' locked' : '') + '"><button class="rh" type="button"><span class="ic">' + icon(k) + '</span><span class="rt"><b>' + esc(x.title) + '</b><small>' + (L ? lockMsg : meta(x)) + '</small></span><span class="chev"></span></button><div class="rb"><p>' + esc(x.body) + '</p><div class="src">' + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + src + '</div></div></li>';
+  }
+  const list = (arr, empty) => arr.length ? '<ul class="list">' + arr.map(row).join('') + '</ul>' : '<p class="empty">' + esc(empty || 'Nothing here yet.') + '</p>';
+  function gcard(g) {
+    const has = done.includes(keyOf(g)), L = locked(g);
+    let pills = '';
+    if (g.missable) pills += '<span class="flag red">' + esc(g.missable) + '</span>';
+    else if (g.unique) pills += '<span class="flag teal">Unique</span>';
+    if (typeof g.afterMission === 'number') pills += '<span class="flag">Mission ' + g.afterMission + '+</span>'; else if (g.chapter) pills += '<span class="flag">' + esc(g.chapter) + '</span>';
+    const s = (g.sources || [])[0];
+    const card = '<article class="gcard' + (has ? ' got' : '') + '"><div class="gart"><span class="tp">' + esc(g.type === 'vehicle' ? (g.vt || 'car') : g.type) + '</span>' + (ART[g.type === 'vehicle' ? (g.vt || 'car') : g.type] || ART.item) + '</div><div class="gbody"><div class="gname">' + esc(g.name) + '</div><div class="gwhere">' + (g.area ? '<b>' + esc(g.area) + '</b> · ' : '') + esc(g.where) + '</div><div class="gfoot">' + pills + (s ? '<a href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener">Photos and guide</a>' : '') + '<button class="check' + (has ? ' on' : '') + '" type="button" data-got="' + esc(keyOf(g)) + '">' + (has ? 'Got it ✓' : 'Got it?') + '</button></div></div></article>';
+    return L ? '<div class="lockwrap">' + card + '<button class="cover" type="button" data-unlock>' + (typeof g.afterMission === 'number' ? 'Unlocks after mission ' + g.afterMission : 'Unlocks in ' + esc(g.chapter || 'the story')) + '<br>Tap to reveal</button></div>' : card;
+  }
+  function ring(pct, label, sub) {
+    const r = 40, c = 2 * Math.PI * r;
+    return '<div class="ring"><svg viewBox="0 0 92 92"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff3d8b"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs><circle cx="46" cy="46" r="' + r + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/><circle cx="46" cy="46" r="' + r + '" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100) + ' ' + c + '"/></svg><b><span>' + label + '<small>' + sub + '</small></span></b></div>';
+  }
+  const sh = (t, extra) => '<div class="sh"><h2>' + esc(t) + '</h2>' + (extra || '') + '</div>';
+
+  // ---------- pool for surprise ----------
+  let pick = null;
+  function pool() {
+    return ALL.filter(x => ['side','money','secret','vehicle'].includes(x.kind) && x.tag !== 'RUMOR').concat(G).filter(x => !locked(x) && !gone(x) && !done.includes(keyOf(x)));
+  }
+  function reroll() { const p = pool().filter(x => x !== pick); const q = p.length ? p : pool(); pick = q.length ? q[Math.floor(Math.random() * q.length)] : null; }
+
+  // ---------- HOME ----------
+  function renderHome() {
+    const el = document.getElementById('v-home');
     const cur = nextM ? mission(nextM) : null;
-    let h;
-    if (cur) {
-      const ci = chIdx(cur.ch);
-      const segs = CHAPTERS.map((c, i) => {
-        const ms = M.filter(m => m.ch === c);
-        const fill = i < ci ? 100 : i > ci ? 0 : (chOnly ? 0 : Math.round(100 * (cur.n - ms[0].n) / ms.length));
-        return '<span class="seg' + (i === ci ? ' now' : '') + '" style="flex-grow:' + ms.length + '"><i style="width:' + fill + '%"></i></span>';
-      }).join('');
-      const top = chOnly
-        ? '<span class="plab">You\'re in</span><span class="pnow">' + esc(cur.ch) + '</span><span class="pname">Add your next mission for exact progress and an Up next card.</span>'
-        : '<span class="plab">You\'re up to</span><span class="pnow">Mission ' + cur.n + ' <em>' + esc(cur.ch) + '</em></span><span class="pname">' + esc(cur.t.split(' (')[0]) + '</span>';
-      const foot = chOnly ? esc(cur.ch) + (ci ? ' of 5' : '') : Math.round(100 * (cur.n - 1) / M.length) + '% of the story \u00b7 mission ' + cur.n + ' of ' + M.length;
-      h = '<div class="ptop"><div class="pbar">' + top + '</div><button type="button" class="change" id="p-change">Change</button></div><div class="segs" aria-hidden="true">' + segs + '</div><div class="pfoot">' + foot + '</div>';
+    let h = '';
+    if (!cur) {
+      h += '<div class="next"><div class="kick">No progress set</div><div class="big">Spoilers hidden</div><p class="hint" style="position:relative">Set your chapter so the app can show what\'s safe and what you\'re about to miss.</p><div class="acts"><button class="btn hot" data-act="setprog" type="button">Set my progress</button></div></div>';
     } else {
-      h = '<div class="ptop"><div class="pbar"><span class="plab">No progress set</span><span class="pname">Every story spoiler is blurred.</span></div><button type="button" class="change" id="p-change">Set progress</button></div>';
+      const ci = chIdx(cur.ch), pct = Math.round(100 * (cur.n - 1) / M.length);
+      const segs = CH.map((c, i) => { const ms = M.filter(m => m.ch === c); const f = i < ci ? 100 : i > ci ? 0 : (chOnly ? 0 : Math.round(100 * (cur.n - ms[0].n) / ms.length)); return '<span class="' + (i === ci ? 'now' : '') + '" style="flex:' + ms.length + '"><i style="width:' + f + '%"></i></span>'; }).join('');
+      const g = GUIDE[String(cur.n)] || {};
+      let flags = '';
+      if (!chOnly && g.saveBefore) flags += '<span class="flag red">Save before</span>';
+      if (!chOnly && g.saveAfter) flags += '<span class="flag blue">Save after</span>';
+      if (!chOnly && g.pro) flags += '<span class="flag teal">100% checklist</span>';
+      const tips = ALL.filter(x => x.afterMission === cur.n && x.kind === 'mission');
+      let guide = '';
+      if (!chOnly && (g.pro || g.saveBefore || g.saveAfter || tips.length)) {
+        guide = '<div class="guide">' + (g.saveBefore ? '<div><b>Save first:</b> ' + esc(g.saveBefore) + '</div>' : '') + (g.pro ? '<div><b>For 100%:</b><ul>' + g.pro.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' : '') + (g.saveAfter ? '<div><b>Save after:</b> ' + esc(g.saveAfter) + '</div>' : '') + tips.map(t => '<div><b>Tip:</b> ' + esc(t.body) + '</div>').join('') + '</div>';
+      }
+      h += '<div class="next"><div class="row1"><div><div class="kick">' + (chOnly ? 'You\'re in' : 'Up next') + '</div><div class="big">' + (chOnly ? esc(cur.ch) : 'Mission ' + cur.n) + '</div><div class="mname">' + (chOnly ? 'Add your mission for a full briefing' : esc(mname(cur)) + ' · ' + esc(cur.ch)) + '</div></div>' + ring(pct, pct + '%', 'STORY') + '</div>' +
+        '<div class="chapbar">' + segs + '</div><div class="chaplab"><span>Prologue</span><span>Ch 1</span><span>Ch 2</span><span>Ch 3</span><span>Ch 4</span><span>Ch 5</span></div>' +
+        (flags ? '<div class="flags">' + flags + '</div>' : '') + guide +
+        '<div class="acts"><button class="btn hot" type="button" data-act="advance">' + (chOnly ? 'Set mission' : 'Mission done →') + '</button><button class="btn" type="button" data-act="setprog">Change</button></div></div>';
+      // stats
+      const cg = G.filter(x => x.chapter === cur.ch && !locked(x)), got = cg.filter(x => done.includes(keyOf(x))).length;
+      h += '<div class="stats"><button class="stat" type="button" data-go="story"><b>' + got + '<small>/' + cg.length + '</small></b><span>' + esc(cur.ch) + ' gear</span></button><button class="stat" type="button" data-go="tro"><b>' + owned.length + '<small>/' + TRO.length + '</small></b><span>Trophies</span></button><button class="stat" type="button" data-act="archive"><b>' + done.length + '</b><span>Things done</span></button></div>';
+      // before you leave
+      const gear = cg.slice().sort((a, b) => !!b.missable - !!a.missable || done.includes(keyOf(a)) - done.includes(keyOf(b)));
+      const warn = ALL.filter(x => x.chapter === cur.ch && x.tag === 'WARNING' && x.kind !== 'mission' && !locked(x));
+      if (gear.length || warn.length) {
+        h += sh('Before you leave ' + cur.ch, '<small>' + got + ' of ' + cg.length + ' grabbed</small>');
+        if (gear.length) h += '<div class="rail tight">' + gear.map(gcard).join('') + '</div>';
+        if (warn.length) h += list(warn);
+      }
     }
-    document.getElementById('progress').innerHTML = h;
-    document.getElementById('p-change').onclick = () => { entered = false; renderLanding(); show(); window.scrollTo(0, 0); };
+    // surprise
+    if (!pick || !pool().includes(pick)) reroll();
+    h += sh('Do something now', '<small>' + pool().length + ' spoiler-free</small>');
+    if (pick) {
+      const isG = !pick.title, title = isG ? pick.name : pick.title, body = isG ? (pick.area ? pick.area + ': ' : '') + pick.where : pick.body;
+      const s = (pick.sources || [])[0];
+      h += '<div class="sur"><div><div class="kick">' + esc(isG ? (pick.type === 'vehicle' ? 'Go get this ride' : 'Go grab this') : ({ side: 'Side job', money: 'Get paid', secret: 'Go explore', vehicle: 'Go get this ride' })[pick.kind] || 'Try this') + '</div><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>' + (s ? '<a href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener" style="font-size:13px;font-weight:600">Guide: ' + esc(s.name) + '</a>' : '') + '<div class="acts"><button class="btn hot" type="button" data-act="done">Done it</button><button class="btn" type="button" data-act="shuffle">Shuffle</button></div></div></div>';
+    } else h += '<p class="empty">You\'ve done everything available right now. New finds land every 4 hours.</p>';
+    // new since
+    const since = prevVisit ? prevVisit.slice(0, 10) : null;
+    let fresh = since ? ALL.filter(x => x.date && x.date > since) : (d.whatsNew || []).slice();
+    fresh = fresh.filter(x => x.kind !== 'mission' && (!x.chapter || !nextM || chIdx(x.chapter) <= chIdx(curCh()))).slice(0, 5);
+    h += sh('New since your last visit', '<a href="#news">All news</a>') + list(fresh, 'Nothing new for you since your last visit.');
+    if (done.length) h += '<details class="arch" id="arch"><summary>Your done list (' + done.length + ')</summary><ul class="list">' + done.slice().reverse().map(k => '<li><span>' + esc(k) + '</span><button type="button" data-undo="' + esc(k) + '">Undo</button></li>').join('') + '</ul></details>';
+    el.innerHTML = h;
   }
-  function setNext(v) { nextM = v; store.set('sixyclam-next-mission', v === null ? null : String(v)); if (v) chap = mission(v).ch; renderProgress(); renderAll(); }
-  function renderLanding() {
-    document.getElementById('l-ch').innerHTML = CHAPTERS.map(c => '<button type="button" class="chip" role="radio" data-lch="' + c + '" aria-checked="' + (c === lch) + '" aria-pressed="' + (c === lch) + '">' + c + '</button>').join('');
-    const unlocked = x => !(typeof x.afterMission === 'number' || x.spoiler || x.chapter);
-    const cars = G.filter(x => x.type === 'vehicle' && unlocked(x)).slice(0, 4);
-    const fun = ALL.filter(x => ['side','secret','money'].includes(x.kind) && x.tag !== 'RUMOR' && unlocked(x)).slice(0, 4);
-    document.getElementById('l-free').innerHTML = '<div class="freehead"><h2>Spoiler-free right now</h2><p class="hint">Open to everyone from the start of the game.</p></div>' +
-      '<h3 class="subh">Cars you can grab now</h3><div class="gear vgrid">' + cars.map(x => gearRow(x, false)).join('') + '</div>' +
-      '<h3 class="subh">Fun side stuff</h3>' + list(fun, '');
+
+  // ---------- NEARBY ----------
+  const GROUPS = [['side','Side jobs'],['money','Money and safes'],['secret','Secrets and collectibles'],['mission','Story tips']];
+  function renderNear() {
+    const el = document.getElementById('v-near');
+    const count = a => ALL.filter(x => (x.areas || []).includes(a) && x.kind !== 'glitch').length + G.filter(g => (g.areas || []).includes(a)).length;
+    let h = sh('Nearby') + '<div class="selwrap"><select class="inp" id="w-sel" aria-label="Area"><option value="">Where are you in Leonida?</option>' + AREAS.map(a => [a[0], count(a[0])]).filter(r => r[1]).sort((p, q) => q[1] - p[1]).map(([a, c]) => '<option value="' + esc(a) + '"' + (a === area ? ' selected' : '') + '>' + esc(a) + ' (' + c + ')</option>').join('') + '</select></div>';
+    if (!area) h += '<p class="hint">Pick an area to see side jobs, rides, money spots and secrets around you.</p>';
+    else {
+      const hits = ALL.filter(x => (x.areas || []).includes(area) && x.kind !== 'glitch');
+      const gh = G.filter(g => (g.areas || []).includes(area));
+      const veh = gh.filter(g => g.type === 'vehicle').concat([]);
+      if (veh.length) h += sh('Rides here', '<small>' + veh.length + '</small>') + '<div class="rail tight">' + veh.map(gcard).join('') + '</div>';
+      const vt = hits.filter(x => x.kind === 'vehicle');
+      if (vt.length) h += list(vt);
+      GROUPS.forEach(([k, t]) => { const g = hits.filter(x => x.kind === k); if (g.length) h += sh(t, '<small>' + g.length + '</small>') + list(g); });
+      const other = gh.filter(g => g.type !== 'vehicle');
+      if (other.length) h += sh('Gear here') + '<div class="grid2">' + other.map(gcard).join('') + '</div>';
+    }
+    el.innerHTML = h;
   }
-  document.getElementById('l-ch').addEventListener('click', e => { const b = e.target.closest('[data-lch]'); if (!b) return; lch = b.dataset.lch; renderLanding(); });
+
+  // ---------- STORY ----------
+  function renderStory() {
+    const el = document.getElementById('v-story');
+    let h = sh('Story') + '<div class="chips">' + CH.map(c => '<button class="chip" type="button" data-sch="' + c + '" aria-pressed="' + (c === storyCh) + '">' + c + '</button>').join('') + '</div>';
+    const gear = G.filter(x => x.chapter === storyCh);
+    if (gear.length) h += sh('Collect in ' + storyCh, '<small>' + gear.filter(x => done.includes(keyOf(x))).length + '/' + gear.length + '</small>') + '<div class="rail tight">' + gear.sort((a, b) => !!b.missable - !!a.missable).map(gcard).join('') + '</div>';
+    h += '<div class="seg"><button type="button" data-ssub="missions" aria-pressed="' + (storySub === 'missions') + '">Missions</button><button type="button" data-ssub="side" aria-pressed="' + (storySub === 'side') + '">Don\'t miss</button></div>';
+    if (storySub === 'missions') {
+      const ms = M.filter(m => m.ch === storyCh);
+      h += '<ul class="list">' + ms.map(m => {
+        const g = GUIDE[String(m.n)] || {}, tips = ALL.filter(x => x.afterMission === m.n && x.kind === 'mission');
+        const L = nextM === null ? true : m.n > nextM, cur = m.n === nextM;
+        const fl = [g.saveBefore ? '<span class="w">Save before</span>' : '', g.pro ? '100% checklist' : '', tips.length ? tips.length + ' tip' + (tips.length > 1 ? 's' : '') : ''].filter(Boolean).join(' · ');
+        const body = (g.saveBefore ? '<p><b>Save first:</b> ' + esc(g.saveBefore) + '</p>' : '') + (g.pro ? '<p><b>For 100%:</b> ' + g.pro.map(esc).join('; ') + '</p>' : '') + (g.saveAfter ? '<p><b>Save after:</b> ' + esc(g.saveAfter) + '</p>' : '') + tips.map(t => '<p>' + esc(t.body) + '</p>').join('') || '<p>Not mapped yet. Scans fill these in.</p>';
+        return '<li class="k-mission' + (g.saveBefore ? ' warn' : '') + (L ? ' locked' : '') + '"><button class="rh" type="button"><span class="ic" style="font:400 20px var(--display)">' + m.n + '</span><span class="rt"><b>' + esc(mname(m)) + (cur ? ' ← you' : '') + '</b><small>' + (L ? 'Ahead of you · tap to reveal' : (fl || 'No tips yet')) + '</small></span><span class="chev"></span></button><div class="rb">' + body + '</div></li>';
+      }).join('') + '</ul>';
+    } else {
+      h += list(ALL.filter(x => x.chapter === storyCh && x.kind === 'side').sort((a, b) => (b.tag === 'WARNING') - (a.tag === 'WARNING')), 'Nothing mapped for this chapter yet.');
+    }
+    el.innerHTML = h;
+  }
+
+  // ---------- GARAGE ----------
+  function renderGarage() {
+    const el = document.getElementById('v-garage');
+    const n = norm(gq);
+    let vs = G.filter(x => x.type === 'vehicle');
+    if (gfilter === 'any') vs = vs.filter(x => !x.chapter); else if (gfilter === 'story') vs = vs.filter(x => x.chapter); else if (gfilter === 'got') vs = vs.filter(x => done.includes(keyOf(x)));
+    if (n) vs = vs.filter(x => [x.name, x.area || ''].concat(x.aliases || []).some(w => norm(w).includes(n)));
+    const total = G.filter(x => x.type === 'vehicle'), got = total.filter(x => done.includes(keyOf(x))).length;
+    let h = sh('Garage', '<small>' + got + '/' + total.length + ' collected</small>') +
+      '<input class="inp" id="g-q" type="search" placeholder="Find a ride: Itali, tank, Emerus…" value="' + esc(gq) + '" autocomplete="off">' +
+      '<div class="seg"><button type="button" data-gf="all" aria-pressed="' + (gfilter === 'all') + '">All</button><button type="button" data-gf="any" aria-pressed="' + (gfilter === 'any') + '">Any time</button><button type="button" data-gf="story" aria-pressed="' + (gfilter === 'story') + '">Story</button><button type="button" data-gf="got" aria-pressed="' + (gfilter === 'got') + '">Mine</button></div>' +
+      '<div id="g-out">' + (vs.length ? '<div class="grid2 tight">' + vs.map(gcard).join('') + '</div>' : '<p class="empty">No ride matches that yet. Scans add more every 4 hours.</p>') + '</div>';
+    const other = G.filter(x => x.type !== 'vehicle');
+    if (other.length && !n) h += sh('Unique guns and items') + '<div class="grid2">' + other.map(gcard).join('') + '</div>';
+    el.innerHTML = h;
+  }
+
+  // ---------- TROPHIES ----------
+  function renderTro() {
+    const el = document.getElementById('v-tro');
+    const pct = Math.round(100 * owned.length / (TRO.length || 1));
+    const tr = x => {
+      const has = owned.includes(x.name), L = typeof x.afterMission === 'number' && (nextM === null || x.afterMission > nextM) && !has;
+      const linked = ALL.filter(i => i.trophy === x.name).length + G.filter(g => g.trophy === x.name).length;
+      return '<li class="k-secret' + (has ? ' have' : '') + (L ? ' locked' : '') + '"><button class="rh" type="button" data-tro="' + esc(x.name) + '"><span class="ic">' + (has ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--teal)"><path d="M5 12l5 5 9-10"/></svg>' : icon('tro')) + '</span><span class="rt"><b>' + esc(x.name) + '</b><small>' + (L ? 'Story trophy · tap to reveal' : '<span class="tg ' + esc(x.grade) + '"></span>' + esc(x.grade) + ' · ' + esc(x.how) + (linked ? ' · ' + linked + ' tip' + (linked > 1 ? 's' : '') : '')) + '</small></span><span></span></button></li>';
+    };
+    el.innerHTML = '<div class="tro-head">' + ring(pct, owned.length, 'OF ' + TRO.length) + '<div><div class="kick">Trophies</div><div style="font:400 30px/1 var(--display)">' + pct + '% to Platinum</div><p class="hint" style="margin-top:6px">Tap the ones you have. Tips tied to them move to your done list.</p></div></div>' +
+      sh('Open world') + '<ul class="list">' + TRO.filter(x => typeof x.afterMission !== 'number').map(tr).join('') + '</ul>' +
+      sh('Story', '<small>hidden past your progress</small>') + '<ul class="list">' + TRO.filter(x => typeof x.afterMission === 'number').map(tr).join('') + '</ul>' +
+      '<p class="hint">List from <a href="' + esc(safe((TRO[0] || {}).url)) + '" target="_blank" rel="noopener">PowerPyx</a>. Saved on this device.</p>';
+  }
+
+  // ---------- NEWS ----------
+  function renderNews() {
+    const el = document.getElementById('v-news');
+    const patches = (d.patches || []).map(p => ({ tag: 'CONFIRMED', kind: 'glitch', title: (p.version ? 'v' + p.version + ': ' : '') + p.title, body: p.body, date: p.date, sources: p.url ? [{ name: 'Patch notes', url: p.url }] : [] }));
+    const lab = { ok: 'Working', partial: 'Partial', failed: 'Failed', blocked: 'Blocked' };
+    const t = new Date(d.lastUpdated);
+    el.innerHTML = sh('News', '<small>' + (isNaN(t) ? '' : 'Scan ' + t.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET') + '</small>') +
+      sh("What's new") + list(d.whatsNew || [], 'Nothing new this scan.') +
+      sh('Trending') + list(d.trending || []) +
+      sh('Glitches and bugs') + list(d.glitches || []) +
+      sh('Patches', '<small>v' + esc(d.gameVersion || '') + '</small>') + list(patches) +
+      sh('All tips') + list((d.openWorldTips || []).concat(d.missionBranches || [], d.missables || [])) +
+      '<details class="arch"><summary>Source status</summary><div class="list" style="overflow-x:auto"><table class="srcs"><tr><th>Source</th><th>Status</th><th>Note</th></tr>' + (d.sourceStatus || []).map(s => '<tr><td>' + esc(s.name) + '</td><td class="' + esc(s.status) + '">' + (lab[s.status] || esc(s.status)) + '</td><td>' + esc(s.note) + '</td></tr>').join('') + '</table></div></details>';
+  }
+
+  // ---------- shell ----------
+  const TABS = [['home','Home'],['near','Nearby'],['story','Story'],['garage','Garage'],['tro','Trophies']];
+  let view = 'home';
+  function route() {
+    const h = (location.hash || '').slice(1);
+    view = ['home','near','story','garage','tro','news'].includes(h) ? h : 'home';
+    ['home','near','story','garage','tro','news'].forEach(v => document.getElementById('v-' + v).hidden = v !== view);
+    document.getElementById('tabbar').innerHTML = TABS.map(([k, t]) => '<button type="button" data-go="' + k + '"' + (k === view ? ' aria-current="page"' : '') + '>' + icon(k) + '<span>' + t + '</span></button>').join('');
+  }
+  function renderTop() {
+    const cur = nextM ? mission(nextM) : null;
+    document.getElementById('pchip').innerHTML = cur ? (chOnly ? esc(cur.ch.replace('Chapter', 'Ch')) : 'M' + cur.n + ' <i>·</i> ' + esc(cur.ch.replace('Chapter', 'Ch'))) : 'Set progress';
+    const t = new Date(d.lastUpdated);
+    document.getElementById('scan').textContent = isNaN(t) ? '' : 'Updated ' + t.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+    const since = prevVisit ? prevVisit.slice(0, 10) : null;
+    document.getElementById('newsdot').hidden = !(since ? ALL.some(x => x.date && x.date > since) : (d.whatsNew || []).length);
+  }
+  function renderAll() { renderTop(); renderHome(); renderNear(); renderStory(); renderGarage(); renderTro(); renderNews(); }
+  function show() { document.getElementById('landing').hidden = entered; document.getElementById('app').hidden = !entered; if (entered) { route(); renderAll(); } else renderLanding(); }
+  function setNext(n, only) { nextM = n; chOnly = !!only; store.set('sixyclam-next-mission', n == null ? null : String(n)); store.set('sixyclam-chapter-only', only ? '1' : null); if (n) storyCh = mission(n).ch; pick = null; }
+
+  // landing
+  function renderLanding() { document.getElementById('l-ch').innerHTML = CH.map(c => '<button class="chip" type="button" data-lch="' + c + '" aria-pressed="' + (c === lch) + '">' + c + '</button>').join(''); }
+  document.getElementById('l-ch').onclick = e => { const b = e.target.closest('[data-lch]'); if (b) { lch = b.dataset.lch; renderLanding(); } };
   document.getElementById('l-form').onsubmit = e => {
     e.preventDefault();
     const q = norm(document.getElementById('l-m').value), msg = document.getElementById('l-msg');
     let hit = null;
     if (!q) hit = M.find(m => m.ch === lch);
     else if (/^\d+$/.test(q)) hit = mission(parseInt(q, 10));
-    else if (q.length >= 3) {
-      const pool = M.filter(m => m.ch === lch).concat(M.filter(m => m.ch !== lch));
-      hit = pool.find(m => norm(m.t.split(' (')[0]) === q) || pool.find(m => norm(m.t).includes(q));
-    }
+    else if (q.length >= 3) { const p = M.filter(m => m.ch === lch).concat(M.filter(m => m.ch !== lch)); hit = p.find(m => norm(mname(m)) === q) || p.find(m => norm(m.t).includes(q)); }
     if (!hit) { msg.textContent = 'Couldn\'t find that mission. Try a few words from its name, or its number.'; msg.hidden = false; return; }
-    msg.hidden = true; entered = true; chOnly = !q; store.set('sixyclam-chapter-only', chOnly ? '1' : null); store.set('sixyclam-skip', null); picks = []; setNext(hit.n); show(); window.scrollTo(0, 0);
+    msg.hidden = true; setNext(hit.n, !q); store.set('sixyclam-skip', null); entered = true; location.hash = '#home'; show(); window.scrollTo(0, 0);
   };
-  document.getElementById('l-skip').onclick = () => { entered = true; store.set('sixyclam-skip', '1'); show(); renderAll(); window.scrollTo(0, 0); };
+  document.getElementById('l-skip').onclick = () => { store.set('sixyclam-skip', '1'); entered = true; show(); window.scrollTo(0, 0); };
+  const toLanding = () => { entered = false; lch = nextM ? mission(nextM).ch : lch; show(); window.scrollTo(0, 0); };
+  document.getElementById('pchip').onclick = toLanding;
+  document.getElementById('newsbtn').onclick = () => { location.hash = '#news'; };
 
-  // NEAR ME
-  const AREAS = d.areas || [];
-  const count = a => ALL.filter(x => (x.areas || []).includes(a)).length + (d.gear || []).filter(g => (g.areas || []).includes(a)).length;
-  function matchArea(q) {
-    const n = ' ' + norm(q).replace(/\b(i m|im|i am|in|at|near|the|around)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-    if (n.trim().length < 3) return null;
-    let best = null, bestLen = 0;
-    AREAS.forEach(([name, al]) => [name].concat(al).forEach(w => {
-      const k = norm(w);
-      if ((n.includes(' ' + k + ' ') || (k.includes(n.trim()) && n.trim().length >= 4)) && k.length > bestLen) { best = name; bestLen = k.length; }
-    }));
-    return best;
-  }
-  const GROUPS = [['side','Side missions and jobs'],['vehicle','Vehicles'],['money','Money and safes'],['mission','Story mission tips'],['secret','Secrets, collectibles and easter eggs']];
-  function renderNear() {
-    const sel = document.getElementById('w-sel');
-    sel.innerHTML = '<option value="">Pick an area\u2026</option>' + AREAS.map(([a]) => [a, count(a)]).filter(r => r[1]).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))
-      .map(([a, c]) => '<option value="' + esc(a) + '"' + (a === area ? ' selected' : '') + '>' + esc(a) + ' (' + c + ')</option>').join('');
-    const out = document.getElementById('w-out');
-    if (!area) { out.innerHTML = ''; return; }
-    const hits = ALL.filter(x => (x.areas || []).includes(area) && x.kind !== 'glitch');
-    const gh = G.filter(g => (g.areas || []).includes(area));
-    out.innerHTML = section('Around ' + area, (hits.length + gh.length) + ' finds', GROUPS.map(([k, t]) => {
-      const g = hits.filter(x => x.kind === k).sort(warnFirst);
-      const gg = k === 'vehicle' ? gh.filter(x => x.type === 'vehicle') : k === 'secret' ? gh.filter(x => x.type !== 'vehicle') : [];
-      return (g.length || gg.length) ? '<div class="group"><h3>' + esc(t) + '</h3>' + (gg.length ? '<div class="gear vgrid">' + gg.map(x => gearRow(x, true)).join('') + '</div>' : '') + (g.length ? list(g, '') : '') + '</div>' : '';
-    }).join('') || '<p class="empty">Nothing tagged here yet. Scans add more every 4 hours.</p>');
-  }
-
-  // GEAR (vehicles, guns, special items)
-  const G = d.gear || [];
-  const TYPE = { vehicle: 'Vehicle', weapon: 'Weapon', item: 'Item' };
-  const ART = {
-    car: '<svg viewBox="0 0 120 50" aria-hidden="true"><path d="M6 36 L8 28 Q10 23 18 21 L36 18 Q46 9 60 8 L76 8 Q88 9 96 17 L108 21 Q115 24 115 31 L114 36 Z"/><circle class="w" cx="30" cy="37" r="8"/><circle class="w" cx="92" cy="37" r="8"/></svg>',
-    boat: '<svg viewBox="0 0 120 50" aria-hidden="true"><path d="M44 26 L50 12 L82 12 L90 26 Z"/><path d="M4 26 L116 26 L102 42 L16 42 Z"/></svg>',
-    bike: '<svg viewBox="0 0 120 50" aria-hidden="true"><path d="M30 34 L48 18 L70 18 L78 12 L86 12 L82 20 L92 34 Z"/><path d="M50 16 L60 8 L72 10 L66 18 Z"/><circle class="w" cx="28" cy="36" r="10"/><circle class="w" cx="94" cy="36" r="10"/></svg>',
-    heli: '<svg viewBox="0 0 120 50" aria-hidden="true"><rect x="14" y="5" width="92" height="3" rx="1.5"/><rect x="58" y="7" width="4" height="8"/><path d="M36 30 Q36 15 56 15 L72 15 Q84 16 86 28 L86 34 L44 34 Q36 34 36 30 Z"/><path d="M84 22 L114 20 L114 26 L86 30 Z"/><rect x="40" y="38" width="46" height="3" rx="1.5"/><rect x="48" y="33" width="3" height="6"/><rect x="74" y="33" width="3" height="6"/></svg>',
-    tank: '<svg viewBox="0 0 120 50" aria-hidden="true"><rect x="62" y="14" width="52" height="5" rx="2"/><path d="M34 24 L40 12 L70 12 L76 24 Z"/><path d="M12 24 L108 24 L112 32 L8 32 Z"/><rect class="w" x="10" y="33" width="100" height="12" rx="6"/></svg>'
-  };
-  function gearRow(g, showCh) {
-    let pills = '<span class="pill">' + TYPE[g.type] + '</span>';
-    if (g.unique) pills += '<span class="pill CONFIRMED">Unique</span>';
-    if (g.missable) pills += '<span class="flag miss">' + esc(g.missable) + '</span>';
-    if (showCh && typeof g.afterMission === 'number') pills += '<span class="pill">After mission ' + g.afterMission + '</span>';
-    else if (showCh && g.chapter) pills += '<span class="pill">' + esc(g.chapter) + '</span>';
-    const src = (g.sources || []).map(s => '<a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">' + (g.type === 'vehicle' ? 'Photos and guide: ' : '') + esc(s.name) + '</a>').join('');
-    const tile = g.type === 'vehicle' ? '<div class="vtile">' + (ART[g.vt] || ART.car) + '</div>' : '';
-    const inner = '<div class="gin">' + tile + '<div class="gt">' + pills + '</div><span class="gn">' + esc(g.name) + '</span><p class="gw">' + (g.area ? '<b>' + esc(g.area) + ':</b> ' : '') + esc(g.where) + '</p><div class="gs">' + src + '</div></div>';
-    if (!locked(g)) return '<div class="grow">' + inner + '</div>';
-    return '<div class="grow glocked"><button type="button" class="reveal">' + (typeof g.afterMission === 'number' ? 'Spoiler: after story mission ' + g.afterMission : 'Spoiler: ' + esc(g.chapter || 'story')) + '. Tap to show</button>' + inner.replace('<div class="gin">', '<div class="gin" aria-hidden="true">') + '</div>';
-  }
-  function renderGear() {
-    const g = G.filter(x => x.chapter === chap).sort((a, b) => !!b.missable - !!a.missable);
-    document.getElementById('c-gear').innerHTML = g.length ? '<div class="gear"><h3>Collect in ' + esc(chap) + '</h3>' + g.map(x => gearRow(x, true)).join('') + '</div>' : '';
-  }
-  let vq = '';
-  function renderVeh() {
-    const n = norm(vq);
-    const vs = G.filter(x => x.type === 'vehicle');
-    const hit = n ? vs.filter(x => [x.name].concat(x.aliases || []).some(w => norm(w).includes(n) || (n.length >= 4 && n.includes(norm(w))))) : vs;
-    const msg = document.getElementById('v-msg');
-    if (n) msg.textContent = hit.length ? hit.length + ' match' + (hit.length > 1 ? 'es' : '') + ' for "' + vq + '".' : 'No vehicle matches "' + vq + '" yet. Scans add more vehicles every 4 hours.';
-    const anyTime = hit.filter(x => !x.chapter), later = hit.filter(x => x.chapter);
-    document.getElementById('v-out').innerHTML =
-      (anyTime.length ? section('Available any time', anyTime.length + (anyTime.length > 1 ? ' vehicles' : ' vehicle'), '<div class="gear vgrid">' + anyTime.map(x => gearRow(x, false)).join('') + '</div>') : '') +
-      (later.length ? section('Unlocked by the story', later.length + (later.length > 1 ? ' vehicles' : ' vehicle'), '<div class="gear vgrid">' + later.map(x => gearRow(x, true)).join('') + '</div>') : '');
-  }
-
-  // SURPRISE ME
-  let done = []; try { done = JSON.parse(store.get('sixyclam-done') || '[]') || []; } catch (e) { done = []; }
-  const saveDone = () => store.set('sixyclam-done', JSON.stringify(done));
-  const keyOf = x => x.name || x.title;
-  const asItem = g => g.title ? g : { tag: g.missable ? 'WARNING' : 'REPORTED', title: (TYPE[g.type] || 'Item') + ': ' + g.name, body: (g.area ? g.area + ': ' : '') + g.where, sources: g.sources, afterMission: g.afterMission, chapter: g.chapter, spoiler: g.spoiler, name: g.name };
-  let pick = null;
-  function pool() {
-    const items = ALL.filter(x => ['side','money','secret','vehicle'].includes(x.kind) && x.tag !== 'RUMOR');
-    const gone = x => x.missable && x.chapter && nextM && chIdx(x.chapter) < chIdx(mission(nextM).ch);
-    return items.concat(G).filter(x => !locked(x) && !gone(x) && !done.includes(keyOf(x)));
-  }
-  function reroll() {
-    const p = pool(); const others = p.length > 1 && pick ? p.filter(x => x !== pick) : p;
-    pick = others.length ? others[Math.floor(Math.random() * others.length)] : null;
-  }
-  function renderSur() {
-    const p = pool();
-    if (pick && !p.includes(pick)) pick = null;
-    if (!pick && p.length) reroll();
-    const out = document.getElementById('s-out');
-    let h = '<div class="sur"><p class="hint">' + p.length + ' things you can do right now with no spoilers' + (nextM ? ', based on Mission ' + nextM + '.' : '. Set your next mission above to unlock more.') + '</p>';
-    if (pick) h += '<div class="card"><ul class="items">' + item(asItem(pick)) + '</ul></div><div class="btns"><button type="button" class="done" id="s-done">Done it</button><button type="button" class="again" id="s-again">Give me another</button></div>';
-    else h += '<p class="empty">You\'ve done everything available so far. New finds land every 4 hours.</p>';
-    if (done.length) h += '<details class="arch"><summary>Archive (' + done.length + ' done)</summary><ul>' + done.slice().reverse().map(k => '<li><span>' + esc(k) + '</span><button type="button" data-undo="' + esc(k) + '">Undo</button></li>').join('') + '</ul></details>';
-    out.innerHTML = h + '</div>';
-  }
-  document.getElementById('s-out').addEventListener('click', e => {
-    if (e.target.id === 's-done' && pick) { done.push(keyOf(pick)); saveDone(); pick = null; renderSur(); }
-    else if (e.target.id === 's-again') { reroll(); renderSur(); }
-    else if (e.target.dataset && e.target.dataset.undo) { done = done.filter(k => k !== e.target.dataset.undo); saveDone(); renderSur(); const a = document.querySelector('.arch'); if (a) a.open = true; }
-  });
-
-  // BRIEFING
-  let picks = [];
-  function newPicks() {
-    const p = pool().filter(x => x.kind !== 'vehicle' || true);
-    const out = [];
-    while (out.length < 3 && out.length < p.length) { const x = p[Math.floor(Math.random() * p.length)]; if (!out.includes(x)) out.push(x); }
-    picks = out;
-  }
-  function renderBrief() {
-    const el = document.getElementById('brief');
-    if (!nextM) { el.innerHTML = ''; return; }
-    const cur = mission(nextM), ci = chIdx(cur.ch);
-    const card = (title, note, inner) => '<div class="bcard"><div class="bh"><h3>' + esc(title) + '</h3>' + (note ? '<span>' + esc(note) + '</span>' : '') + '</div>' + inner + '</div>';
-    let h = '';
-    const since = prevVisit ? prevVisit.slice(0, 10) : null;
-    let fresh = since ? ALL.filter(x => x.date && x.date > since) : (d.whatsNew || []).slice();
-    fresh = fresh.filter(x => x.kind !== 'mission' && (!x.chapter || chIdx(x.chapter) <= ci)).slice(0, 4);
-    const sinceLab = since ? 'since ' + new Date(since + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'latest finds';
-    h += card('New since your last visit', sinceLab, fresh.length ? '<div class="fresh">' + list(fresh, '') + '<p class="hint">Tap a card to read it all.</p></div>' : '<p class="empty">Nothing new for ' + esc(cur.ch) + ' since then.</p>');
-    if (!chOnly) h += card('Up next', 'Mission ' + cur.n, missionCard(cur));
-    const g = G.filter(x => x.chapter === cur.ch && !locked(x)).sort((a, b) => !!b.missable - !!a.missable);
-    const warn = ALL.filter(x => x.chapter === cur.ch && x.tag === 'WARNING' && x.kind !== 'mission' && !locked(x));
-    const got = g.filter(x => done.includes(keyOf(x))).length;
-    const rows = g.map(x => { const has = done.includes(keyOf(x)); return gearRow(x, false).replace(/<\/div>$/, '<button type="button" class="got' + (has ? ' on' : '') + '" data-got="' + esc(keyOf(x)) + '">' + (has ? 'Got it \u2713' : 'Mark as got') + '</button></div>'); }).join('');
-    h += card('Before you leave ' + cur.ch, g.length ? got + ' of ' + g.length + ' collected' : '', (rows ? '<div class="gear">' + rows + '</div>' : '') + (warn.length ? '<div class="sp">' + list(warn, '') + '</div>' : '') + (!rows && !warn.length ? '<p class="empty">Nothing missable mapped for this chapter yet.</p>' : ''));
-    if (!picks.length || picks.some(x => !pool().includes(x))) newPicks();
-    h += card('Quick picks', 'spoiler-free', list(picks.map(asItem), 'You\'ve done everything available right now.') + '<div class="sur"><div class="btns"><button type="button" class="again" id="b-reroll">Shuffle picks</button></div></div>');
-    el.innerHTML = '<div class="brief">' + h + '</div>';
-  }
-  document.getElementById('brief').addEventListener('click', e => {
-    const g = e.target.closest('[data-got]');
-    if (g) { const k = g.dataset.got; done = done.includes(k) ? done.filter(x => x !== k) : done.concat(k); saveDone(); renderBrief(); renderSur(); return; }
-    if (e.target.id === 'b-reroll') { newPicks(); renderBrief(); }
-    const fi = e.target.closest('.fresh .item'); if (fi && !e.target.closest('a, .reveal')) fi.classList.toggle('open');
-  });
-  document.getElementById('brief').addEventListener('click', e => {
-    const b = e.target.closest('.reveal'); if (!b) return;
-    const li = b.parentNode; li.classList.add('revealed');
-    const inner = li.querySelector('.inner, .minner, .gin'); if (inner) inner.removeAttribute('aria-hidden');
-  });
-
-  // BY CHAPTER
-  function missionCard(m) {
-    const g = (d.missionGuide || {})[String(m.n)] || {};
-    const tips = ALL.filter(x => x.afterMission === m.n && x.kind === 'mission').sort(warnFirst);
-    let flags = '';
-    if (g.saveBefore) flags += '<span class="flag sb">Save before</span>';
-    if (g.saveAfter) flags += '<span class="flag sa">Save after</span>';
-    if (g.pro) flags += '<span class="flag pro">100% mapped</span>';
-    let body = '';
-    if (g.pro) body += '<p class="note"><b>For 100% (Professional bonus):</b></p><ul class="pro">' + g.pro.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
-    if (g.saveBefore) body += '<p class="note"><b>Save before:</b> ' + esc(g.saveBefore) + '</p>';
-    if (g.saveAfter) body += '<p class="note"><b>Save after:</b> ' + esc(g.saveAfter) + '</p>';
-    if (tips.length) body += list(tips, '');
-    if (!body) body = '<p class="empty">Not mapped yet. Scans fill these in from mission guides.</p>';
-    const L = nextM === null ? m.n > 1 : m.n > nextM;
-    const head = '<div class="mh"><span class="mn">Mission ' + m.n + '</span>' + flags + '<span class="mt">' + esc(m.t.split(' (')[0]) + '</span></div>';
-    const cls = 'mcard' + (m.n === nextM ? ' cur' : '') + (L ? ' mlocked' : '');
-    if (!L) return '<div class="' + cls + '">' + head + body + '</div>';
-    return '<div class="' + cls + '"><button type="button" class="reveal">Mission ' + m.n + ' is ahead of you. Tap to show</button><div class="minner" aria-hidden="true">' + head + body + '</div></div>';
-  }
-  function renderChapter() {
-    renderGear();
-    document.getElementById('c-chips').innerHTML = CHAPTERS.map(c => '<button type="button" class="chip" data-ch="' + c + '" aria-pressed="' + (c === chap) + '">' + c + '</button>').join('');
-    document.querySelectorAll('#subtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.sub === sub));
-    const out = document.getElementById('c-out');
-    const inCh = x => x.chapter === chap;
-    if (sub === 'missions') {
-      const ms = M.filter(m => m.ch === chap);
-      const mapped = ms.filter(m => (d.missionGuide || {})[String(m.n)] || ALL.some(x => x.afterMission === m.n && x.kind === 'mission')).length;
-      out.innerHTML = '<p class="hint" style="padding-top:12px">' + ms.length + ' missions · ' + mapped + ' with tips so far. Red flag = make a manual save first.</p>' + ms.map(missionCard).join('');
-    } else if (sub === 'side') {
-      const g = ALL.filter(x => inCh(x) && x.kind === 'side').sort(warnFirst);
-      out.innerHTML = '<p class="hint" style="padding-top:12px">Missable side jobs first, then the best side jobs that open in ' + esc(chap) + '.</p>' + list(g, 'Nothing mapped for this chapter yet.');
+  // app interactions
+  document.getElementById('app').addEventListener('click', e => {
+    const t = e.target;
+    const go = t.closest('[data-go]'); if (go) { location.hash = '#' + go.dataset.go; window.scrollTo(0, 0); return; }
+    const a = t.closest('[data-act]');
+    if (a) {
+      const act = a.dataset.act;
+      if (act === 'setprog') toLanding();
+      else if (act === 'advance') { if (chOnly) toLanding(); else if (nextM < M.length) { setNext(nextM + 1, false); renderAll(); } }
+      else if (act === 'done' && pick) { done.push(keyOf(pick)); saveDone(); pick = null; renderAll(); }
+      else if (act === 'shuffle') { reroll(); renderHome(); }
+      else if (act === 'archive') { const ar = document.getElementById('arch'); if (ar) { ar.open = true; ar.scrollIntoView({ behavior: 'smooth' }); } }
+      return;
     }
-  }
-
-  // FEED
-  function sourceTable(arr) {
-    if (!arr || !arr.length) return '<p class="empty">Not checked yet.</p>';
-    const labels = { ok: 'Working', partial: 'Partial', failed: 'Failed', blocked: 'Blocked' };
-    return '<div class="tablewrap"><table class="srcs"><thead><tr><th>Source</th><th>Status</th><th>Notes</th></tr></thead><tbody>' + arr.map(s => {
-      const st = labels[s.status] ? s.status : 'failed';
-      return '<tr><td>' + (s.url ? '<a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : esc(s.name)) + '</td><td><span class="pill st-' + st + '">' + labels[st] + '</span></td><td class="n">' + esc(s.note || '') + (s.checked ? '<br>' + fmt(s.checked) : '') + '</td></tr>';
-    }).join('') + '</tbody></table></div>';
-  }
-  function renderFeed() {
-    const patches = (d.patches || []).map(p => ({ tag: 'CONFIRMED', title: (p.version ? 'v' + p.version + ': ' : '') + p.title, body: p.body, date: p.date, sources: p.url ? [{ name: 'Details', url: p.url }] : [] }));
-    document.getElementById('f-out').innerHTML =
-      section("What's new", 'since the last scan', list(d.whatsNew, 'Nothing new this scan.')) +
-      section('Trending right now', 'what players are doing', list(d.trending, '')) +
-      section('Open-world tips', 'vehicles, money, hidden spots', list(d.openWorldTips, '')) +
-      section('Glitches and bugs', 'with version and status', list(d.glitches, '')) +
-      section('Mission branches', 'how missions can play out', list(d.missionBranches, '')) +
-      section('Missable content', 'what you can lose for good', list(d.missables, '')) +
-      section('Patch notes', 'newest first', list(patches, '')) +
-      section('Source status', 'checked every scan', sourceTable(d.sourceStatus));
-  }
-
-  // TROPHIES
-  const TRO = d.trophies || [];
-  let owned = []; try { owned = JSON.parse(store.get('sixyclam-trophies') || '[]') || []; } catch (e) { owned = []; }
-  function renderTro() {
-    const got = TRO.filter(x => owned.includes(x.name)).length;
-    const row = x => {
-      const has = owned.includes(x.name), L = typeof x.afterMission === 'number' && (nextM === null || x.afterMission > nextM);
-      const linked = ALL.filter(i => i.trophy === x.name).length + G.filter(g => g.trophy === x.name).length;
-      const inner = '<div class="gin"><div class="gt"><span class="pill grade-' + esc(x.grade) + '">' + esc(x.grade) + '</span>' + (typeof x.afterMission === 'number' ? '<span class="pill">Story</span>' : '') + (linked ? '<span class="pill">' + linked + ' linked tip' + (linked > 1 ? 's' : '') + '</span>' : '') + '</div><span class="gn">' + esc(x.name) + '</span><p class="gw">' + esc(x.how) + '</p></div>';
-      const btn = '<button type="button" class="got' + (has ? ' on' : '') + '" data-tro="' + esc(x.name) + '">' + (has ? 'Got it \u2713' : 'I have this') + '</button>';
-      if (!L || has) return '<div class="grow">' + inner + btn + '</div>';
-      return '<div class="grow glocked"><button type="button" class="reveal">Story trophy past your progress. Tap to show</button>' + inner.replace('<div class="gin">', '<div class="gin" aria-hidden="true">') + btn + '</div>';
-    };
-    const side = TRO.filter(x => typeof x.afterMission !== 'number'), story = TRO.filter(x => typeof x.afterMission === 'number');
-    document.getElementById('t-out').innerHTML = '<div class="trohead"><span class="pnow">' + got + ' / ' + TRO.length + '</span><span class="hint">Tap the trophies you already have. Tips tied to a trophy you have move to your done archive.</span><div class="segs"><span class="seg" style="flex-grow:1"><i style="width:' + Math.round(100 * got / (TRO.length || 1)) + '%"></i></span></div></div>' +
-      section('Side, activities and collectibles', side.length + ' trophies', '<div class="gear">' + side.map(row).join('') + '</div>') +
-      section('Story', 'blurred past your progress', '<div class="gear">' + story.map(row).join('') + '</div>') +
-      '<p class="hint">Trophy list from <a href="' + esc(safeUrl((TRO[0] || {}).url)) + '" target="_blank" rel="noopener">PowerPyx</a>. Checks are saved on this device only.</p>';
-  }
-  document.getElementById('t-out').addEventListener('click', e => {
-    const b = e.target.closest('[data-tro]');
-    if (b) {
-      const n = b.dataset.tro;
+    const g = t.closest('[data-got]'); if (g) { const k = g.dataset.got; done = done.includes(k) ? done.filter(x => x !== k) : done.concat(k); saveDone(); renderAll(); return; }
+    const u = t.closest('[data-undo]'); if (u) { done = done.filter(x => x !== u.dataset.undo); saveDone(); renderAll(); const ar = document.getElementById('arch'); if (ar) ar.open = true; return; }
+    const tr = t.closest('[data-tro]');
+    if (tr) {
+      const li = tr.parentNode;
+      if (li.classList.contains('locked')) { li.classList.remove('locked'); tr.querySelector('small').textContent = 'Tap again to mark it as earned'; return; }
+      const n = tr.dataset.tro;
       if (owned.includes(n)) owned = owned.filter(x => x !== n);
-      else {
-        owned = owned.concat(n);
-        ALL.filter(i => i.trophy === n).concat(G.filter(g => g.trophy === n)).forEach(i => { const k = keyOf(i); if (!done.includes(k)) done.push(k); });
-        saveDone();
-      }
-      store.set('sixyclam-trophies', JSON.stringify(owned)); renderTro(); renderSur(); renderBrief(); return;
+      else { owned = owned.concat(n); ALL.filter(i => i.trophy === n).concat(G.filter(x => x.trophy === n)).forEach(i => { const k = keyOf(i); if (!done.includes(k)) done.push(k); }); saveDone(); }
+      store.set('sixyclam-trophies', JSON.stringify(owned)); renderAll(); return;
     }
-    const r = e.target.closest('.reveal'); if (r) { r.parentNode.classList.add('revealed'); const i = r.parentNode.querySelector('.gin'); if (i) i.removeAttribute('aria-hidden'); }
+    const un = t.closest('[data-unlock]'); if (un) { un.remove(); return; }
+    const sc = t.closest('[data-sch]'); if (sc) { storyCh = sc.dataset.sch; renderStory(); return; }
+    const ss = t.closest('[data-ssub]'); if (ss) { storySub = ss.dataset.ssub; renderStory(); return; }
+    const gf = t.closest('[data-gf]'); if (gf) { gfilter = gf.dataset.gf; renderGarage(); return; }
+    const rh = t.closest('.rh');
+    if (rh && !t.closest('a')) {
+      const li = rh.parentNode;
+      if (li.classList.contains('locked')) { li.classList.remove('locked'); const x = li.querySelector('.rt small'); if (x) x.textContent = 'Revealed · tap to open'; return; }
+      li.classList.toggle('open');
+    }
   });
-
-  function renderAll() {
-    document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
-    ['sur','near','chapter','veh','tro','feed'].forEach(t => document.getElementById('p-' + t).hidden = t !== tab);
-    document.getElementById('brief').hidden = !!tab;
-    document.getElementById('home').hidden = !tab;
-    renderBrief(); renderSur(); renderNear(); renderChapter(); renderVeh(); renderTro(); renderFeed();
-  }
-
-  document.getElementById('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; tab = tab === b.dataset.tab ? null : b.dataset.tab; renderAll(); };
-  document.getElementById('home').onclick = () => { tab = null; renderAll(); };
-  document.getElementById('subtabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; sub = b.dataset.sub; store.set('draft-sub', sub); renderChapter(); };
-  document.getElementById('c-chips').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; chap = b.dataset.ch; renderChapter(); };
-  document.getElementById('w-sel').onchange = e => { area = e.target.value || null; store.set('sixyclam-area', area); renderNear(); };
-  document.getElementById('v-form').onsubmit = e => { e.preventDefault(); vq = document.getElementById('v-q').value.trim(); renderVeh(); };
-  document.getElementById('v-q').oninput = e => { vq = e.target.value.trim(); renderVeh(); };
-  document.getElementById('w-form').onsubmit = e => e.preventDefault();
-  document.querySelector('main').addEventListener('click', e => {
-    const b = e.target.closest('.reveal'); if (!b) return;
-    const li = b.parentNode; li.classList.add('revealed');
-    const inner = li.querySelector('.inner, .minner, .gin'); if (inner) inner.removeAttribute('aria-hidden');
+  document.getElementById('app').addEventListener('change', e => { if (e.target.id === 'w-sel') { area = e.target.value || null; store.set('sixyclam-area', area); renderNear(); } });
+  document.getElementById('app').addEventListener('input', e => {
+    if (e.target.id === 'g-q') { gq = e.target.value; const pos = e.target.selectionStart; renderGarage(); const i = document.getElementById('g-q'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (er) {} }
   });
-  document.getElementById('meta').innerHTML = '<span>Last scan: <b>' + fmt(d.lastUpdated) + '</b></span>' + (d.gameVersion ? '<span>Game version: <b>' + esc(d.gameVersion) + '</b></span>' : '');
-  area = store.get('sixyclam-area') || null;
-  if (area && !AREAS.some(([a]) => a === area)) area = null;
-  renderProgress(); renderAll(); renderLanding(); show();
+  window.addEventListener('hashchange', () => { if (entered) { route(); window.scrollTo(0, 0); } });
+  show();
 }
 </script>
 </body>
