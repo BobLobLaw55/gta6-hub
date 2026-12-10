@@ -319,6 +319,11 @@ footer { text-align: center; }
 .pill.grade-silver { background: color-mix(in srgb, #cfd6df 18%, transparent); color: #d6dde6; text-transform: capitalize; }
 .pill.grade-bronze { background: color-mix(in srgb, #d48b5c 22%, transparent); color: #e0a07a; text-transform: capitalize; }
 .srcs td, .srcs th { padding: 10px 10px 10px 0; }
+.selwrap { width: 100%; max-width: 440px; position: relative; }
+.selwrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+#w-sel { width: 100%; height: 50px; appearance: none; -webkit-appearance: none; font: 500 16px var(--body); color: var(--ink); background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 0 44px 0 16px; cursor: pointer; }
+#w-sel:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#w-sel option { background: var(--raise); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -367,10 +372,9 @@ footer { text-align: center; }
 
     <section class="panel" id="p-near" role="tabpanel">
       <form class="where" id="w-form">
-        <label for="w-q"><b>Where are you in Leonida?</b></label>
-        <div class="row"><input id="w-q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. the keys, Port Gellhorn, Vice Beach"><button class="go" type="submit">Show nearby</button></div>
-        <p class="hint" id="w-msg">Or tap an area. Numbers show how many finds are tagged there.</p>
-        <div class="chips" id="w-chips"></div>
+        <label for="w-sel"><b>Where are you in Leonida?</b></label>
+        <div class="selwrap"><select id="w-sel"></select></div>
+        <p class="hint" id="w-msg">Numbers show how many finds are tagged in each area.</p>
       </form>
       <div id="w-out"></div>
     </section>
@@ -2249,13 +2253,17 @@ footer { text-align: center; }
   [
    "Vice City",
    [
-    "vice city",
-    "little cuba",
-    "la perle",
     "balsero",
     "crosstown",
+    "la perle",
+    "little cuba",
+    "nine1nine",
+    "port vice city",
+    "rialto",
+    "rialto islands",
+    "rockridge",
     "salton",
-    "nine1nine"
+    "vice city"
    ]
   ],
   [
@@ -2360,8 +2368,10 @@ footer { text-align: center; }
   [
    "Tequesta / Gloriana Key",
    [
-    "tequesta",
-    "gloriana"
+    "dalton island",
+    "gloriana",
+    "gloriana key",
+    "tequesta"
    ]
   ],
   [
@@ -2373,44 +2383,8 @@ footer { text-align: center; }
   [
    "Waning Sands",
    [
+    "belville",
     "waning sands"
-   ]
-  ],
-  [
-   "Gloriana Key",
-   [
-    "gloriana",
-    "dalton island"
-   ]
-  ],
-  [
-   "Rialto Islands",
-   [
-    "rialto"
-   ]
-  ],
-  [
-   "Belville",
-   [
-    "belville"
-   ]
-  ],
-  [
-   "Salton",
-   [
-    "salton"
-   ]
-  ],
-  [
-   "Rockridge",
-   [
-    "rockridge"
-   ]
-  ],
-  [
-   "Port Vice City",
-   [
-    "port vice city"
    ]
   ]
  ],
@@ -2951,8 +2925,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Tequesta / Gloriana Key",
-    "Gloriana Key"
+    "Tequesta / Gloriana Key"
    ]
   },
   {
@@ -3052,8 +3025,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Tequesta / Gloriana Key",
-    "Gloriana Key"
+    "Tequesta / Gloriana Key"
    ]
   },
   {
@@ -3073,8 +3045,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Tequesta / Gloriana Key",
-    "Gloriana Key"
+    "Tequesta / Gloriana Key"
    ]
   },
   {
@@ -3094,8 +3065,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Vice City",
-    "Rialto Islands"
+    "Vice City"
    ]
   },
   {
@@ -3115,8 +3085,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Tequesta / Gloriana Key",
-    "Gloriana Key"
+    "Tequesta / Gloriana Key"
    ]
   },
   {
@@ -3156,8 +3125,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Vice City",
-    "Salton"
+    "Vice City"
    ]
   },
   {
@@ -3235,8 +3203,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Vice City",
-    "Rialto Islands"
+    "Vice City"
    ]
   },
   {
@@ -3428,7 +3395,7 @@ footer { text-align: center; }
    "aliases": [
     "jaguar"
    ],
-   "area": "Belville",
+   "area": "Waning Sands",
    "where": "Inside a wealthy residence in Belville.",
    "unique": true,
    "sources": [
@@ -3438,7 +3405,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Belville"
+    "Waning Sands"
    ]
   },
   {
@@ -3458,8 +3425,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Tequesta / Gloriana Key",
-    "Gloriana Key"
+    "Tequesta / Gloriana Key"
    ]
   },
   {
@@ -3499,8 +3465,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Vice City",
-    "Port Vice City"
+    "Vice City"
    ]
   },
   {
@@ -3520,8 +3485,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Vice City",
-    "Rockridge"
+    "Vice City"
    ]
   },
   {
@@ -3861,8 +3825,7 @@ footer { text-align: center; }
     }
    ],
    "areas": [
-    "Vice City",
-    "Rockridge"
+    "Vice City"
    ]
   },
   {
@@ -4449,8 +4412,9 @@ footer { text-align: center; }
   }
   const GROUPS = [['side','Side missions and jobs'],['vehicle','Vehicles'],['money','Money and safes'],['mission','Story mission tips'],['secret','Secrets, collectibles and easter eggs']];
   function renderNear() {
-    document.getElementById('w-chips').innerHTML = AREAS.map(([a]) => [a, count(a)]).filter(r => r[1]).sort((p, q) => q[1] - p[1])
-      .map(([a, c]) => '<button type="button" class="chip" data-area="' + esc(a) + '" aria-pressed="' + (a === area) + '">' + esc(a) + '<small>' + c + '</small></button>').join('');
+    const sel = document.getElementById('w-sel');
+    sel.innerHTML = '<option value="">Pick an area\u2026</option>' + AREAS.map(([a]) => [a, count(a)]).filter(r => r[1]).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))
+      .map(([a, c]) => '<option value="' + esc(a) + '"' + (a === area ? ' selected' : '') + '>' + esc(a) + ' (' + c + ')</option>').join('');
     const out = document.getElementById('w-out');
     if (!area) { out.innerHTML = ''; return; }
     const hits = ALL.filter(x => (x.areas || []).includes(area) && x.kind !== 'glitch');
@@ -4678,24 +4642,18 @@ footer { text-align: center; }
   document.getElementById('home').onclick = () => { tab = null; renderAll(); };
   document.getElementById('subtabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; sub = b.dataset.sub; store.set('draft-sub', sub); renderChapter(); };
   document.getElementById('c-chips').onclick = e => { const b = e.target.closest('[data-ch]'); if (!b) return; chap = b.dataset.ch; renderChapter(); };
-  document.getElementById('w-chips').onclick = e => { const b = e.target.closest('[data-area]'); if (!b) return; area = b.dataset.area; document.getElementById('w-msg').textContent = 'Showing ' + area + '.'; renderNear(); };
+  document.getElementById('w-sel').onchange = e => { area = e.target.value || null; store.set('sixyclam-area', area); renderNear(); };
   document.getElementById('v-form').onsubmit = e => { e.preventDefault(); vq = document.getElementById('v-q').value.trim(); renderVeh(); };
   document.getElementById('v-q').oninput = e => { vq = e.target.value.trim(); renderVeh(); };
-  document.getElementById('w-form').onsubmit = e => {
-    e.preventDefault();
-    const q = document.getElementById('w-q').value, a = matchArea(q);
-    document.getElementById('w-msg').textContent = a ? 'Showing ' + a + '.' : 'Couldn\'t match "' + q + '" to an area yet. Try a town or island name, or tap one below.';
-    if (a) area = a; renderNear();
-  };
+  document.getElementById('w-form').onsubmit = e => e.preventDefault();
   document.querySelector('main').addEventListener('click', e => {
     const b = e.target.closest('.reveal'); if (!b) return;
     const li = b.parentNode; li.classList.add('revealed');
     const inner = li.querySelector('.inner, .minner, .gin'); if (inner) inner.removeAttribute('aria-hidden');
   });
   document.getElementById('meta').innerHTML = '<span>Last scan: <b>' + fmt(d.lastUpdated) + '</b></span>' + (d.gameVersion ? '<span>Game version: <b>' + esc(d.gameVersion) + '</b></span>' : '');
-  area = 'Leonida Keys';
-  document.getElementById('w-q').value = 'the keys';
-  document.getElementById('w-msg').textContent = 'Example: "the keys" matched Leonida Keys.';
+  area = store.get('sixyclam-area') || null;
+  if (area && !AREAS.some(([a]) => a === area)) area = null;
   renderProgress(); renderAll(); renderLanding(); show();
 }
 </script>
