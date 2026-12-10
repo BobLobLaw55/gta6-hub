@@ -235,6 +235,13 @@ li.have .rt b { color: var(--teal); }
 li.mdone .rt b, li.mdone .rt small { opacity: .5; }
 li.mi .rb { padding-left: 58px; }
 .you { font: 700 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--pink); margin-left: 6px; vertical-align: 2px; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pick { text-align: left; border: 1px solid var(--line); background: var(--night); border-radius: 16px; padding: 12px; display: grid; gap: 3px; }
+.pick span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); }
+.pick b { font-size: 14.5px; line-height: 1.25; }
+.pick small { color: var(--muted); font-size: 12px; }
+li.have .rt b { color: var(--teal); }
+li.have:not(.vrow) .rt b, li.have:not(.vrow) .rt small { opacity: .6; }
 </style>
 </head>
 <body>
@@ -2431,7 +2438,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -2464,7 +2473,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 5.0,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -2497,7 +2508,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -2532,9 +2545,12 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.6,
+    "strength": 3.0
    },
-   "shop": "Capri Classic · Capri"
+   "shop": "Capri Classic · Capri",
+   "bulletproof": true
   },
   {
    "type": "vehicle",
@@ -2568,9 +2584,12 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.3,
+    "strength": 3.0
    },
-   "shop": "Euroform Automotive · Little Cuba, Vice City"
+   "shop": "Euroform Automotive · Little Cuba, Vice City",
+   "bulletproof": true
   },
   {
    "type": "vehicle",
@@ -2623,7 +2642,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -2682,7 +2703,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.5,
+    "strength": 3.0
    },
    "shop": "Vice Auto Customs · Balsero, Vice City"
   },
@@ -2718,7 +2741,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    }
   },
   {
@@ -2752,7 +2777,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.2,
+    "strength": 3.0
    },
    "shop": "Coastal Auto Care · Key Lento"
   },
@@ -2785,7 +2812,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.0,
+    "strength": 3.0
    },
    "shop": "Stockyard Speedshop · Stockyard, Vice City"
   },
@@ -3051,7 +3080,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 5.0,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3103,7 +3134,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.5,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3175,7 +3208,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3208,7 +3243,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3241,7 +3278,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.4,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3273,7 +3312,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3327,7 +3368,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.6,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3358,7 +3401,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.4,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3390,7 +3435,8 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 2.8
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3423,7 +3469,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.4,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3456,7 +3504,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Vice Auto Customs · Balsero, Vice City"
   },
@@ -3489,7 +3539,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Vice Auto Customs · Balsero, Vice City"
   },
@@ -3522,7 +3574,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Vice Auto Customs · Balsero, Vice City"
   },
@@ -3557,7 +3611,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Vice Auto Customs · Balsero, Vice City"
   },
@@ -3610,7 +3666,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.5,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3642,7 +3700,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.4,
+    "strength": 3.0
    },
    "shop": "Capri Classic · Capri"
   },
@@ -3675,7 +3735,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3707,7 +3769,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Whistle Motorsport · south Port Gellhorn"
   },
@@ -3730,7 +3794,20 @@ li.mi .rb { padding-left: 58px; }
    "areas": [
     "Waning Sands"
    ],
-   "shop": "Euroform Automotive · Little Cuba, Vice City"
+   "shop": "Euroform Automotive · Little Cuba, Vice City",
+   "stats": {
+    "cls": "Sports",
+    "speed": 6.5,
+    "accel": 7.3,
+    "handling": 5.8,
+    "note": "listed as Ocelot Jugular, one source",
+    "src": {
+     "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
+     "url": "https://vicecity.fyi/gta-6-vehicles"
+    },
+    "offroad": 4.5,
+    "strength": 3.0
+   }
   },
   {
    "type": "vehicle",
@@ -3761,7 +3838,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3794,7 +3873,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3827,7 +3908,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.4,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3860,7 +3943,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Capri Classic · Capri"
   },
@@ -3892,7 +3977,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.5,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3925,7 +4012,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.4,
+    "strength": 3.0
    },
    "shop": "Capri Classic · Capri"
   },
@@ -3958,7 +4047,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.8,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -3989,7 +4080,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.3,
+    "strength": 3.0
    },
    "shop": "Vice Auto Customs · Balsero, Vice City"
   },
@@ -4022,7 +4115,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.4,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -4055,7 +4150,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Capri Classic · Capri"
   },
@@ -4088,7 +4185,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.9,
+    "strength": 3.0
    },
    "shop": "Capri Classic · Capri"
   },
@@ -4120,7 +4219,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.5,
+    "strength": 3.0
    },
    "shop": "Euroform Automotive · Little Cuba, Vice City"
   },
@@ -4152,7 +4253,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 2.3,
+    "strength": 4.0
    },
    "shop": "Two Wheel Fury Motorsports · Southside, Vice City"
   },
@@ -4185,7 +4288,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 7.7,
+    "strength": 4.0
    },
    "shop": "Dirt Merchants · south Port Gellhorn"
   },
@@ -4217,7 +4322,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 7.7,
+    "strength": 4.0
    },
    "shop": "Dirt Merchants · south Port Gellhorn"
   },
@@ -4250,7 +4357,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 7.7,
+    "strength": 4.0
    },
    "shop": "Dirt Merchants · south Port Gellhorn"
   },
@@ -4283,7 +4392,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 7.7,
+    "strength": 4.0
    },
    "shop": "Dirt Merchants · south Port Gellhorn"
   },
@@ -4315,7 +4426,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 7.7,
+    "strength": 4.0
    },
    "shop": "Dirt Merchants · south Port Gellhorn"
   },
@@ -4347,7 +4460,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 2.3,
+    "strength": 4.0
    },
    "shop": "Two Wheel Fury Motorsports · Southside, Vice City"
   },
@@ -4380,7 +4495,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 2.3,
+    "strength": 4.0
    },
    "shop": "Two Wheel Fury Motorsports · Southside, Vice City"
   },
@@ -4412,7 +4529,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 2.3,
+    "strength": 4.0
    },
    "shop": "Two Wheel Fury Motorsports · Southside, Vice City"
   },
@@ -4445,7 +4564,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.5,
+    "strength": 3.0
    },
    "shop": "Capri Classic · Capri"
   },
@@ -4478,7 +4599,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 4.2,
+    "strength": 3.0
    },
    "shop": "Wasteland Off-Road · north Port Gellhorn"
   },
@@ -4510,7 +4633,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 6.5,
+    "strength": 3.0
    },
    "shop": "Wasteland Off-Road · north Port Gellhorn"
   },
@@ -4542,7 +4667,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 6.5,
+    "strength": 3.0
    },
    "shop": "Wasteland Off-Road · north Port Gellhorn"
   },
@@ -4574,7 +4701,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.6,
+    "strength": 3.0
    }
   },
   {
@@ -4605,7 +4734,9 @@ li.mi .rb { padding-left: 58px; }
     "src": {
      "name": "WAiNK ratings via vicecity.fyi, heistatlas and gta6bible",
      "url": "https://vicecity.fyi/gta-6-vehicles"
-    }
+    },
+    "offroad": 3.6,
+    "strength": 3.0
    }
   },
   {
@@ -5050,11 +5181,13 @@ li.mi .rb { padding-left: 58px; }
     if (x.status) bits.push(esc(x.status));
     return bits.join(' · ');
   }
+  const CHECKABLE = ['side','money','secret','vehicle'];
   function row(x) {
-    const L = locked(x), k = x.kind || 'secret';
+    const L = locked(x), k = x.kind || 'secret', can = CHECKABLE.includes(k), has = can && done.includes(keyOf(x));
     const src = (x.sources || []).map(s => '<a href="' + esc(safe(s.url)) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>').join('') + (x.walkthrough ? '<a href="' + esc(safe(x.walkthrough)) + '" target="_blank" rel="noopener">Walkthrough video</a>' : '');
     const lockMsg = typeof x.afterMission === 'number' ? 'After mission ' + x.afterMission + ' · tap to reveal' : 'Spoiler · tap to reveal';
-    return '<li class="k-' + esc(k) + (x.tag === 'WARNING' ? ' warn' : '') + (L ? ' locked' : '') + '"><button class="rh" type="button"><span class="ic">' + icon(k) + '</span><span class="rt"><b>' + esc(x.title) + '</b><small>' + (L ? lockMsg : meta(x)) + '</small></span><span class="chev"></span></button><div class="rb"><p>' + esc(x.body) + '</p><div class="src">' + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + src + '</div></div></li>';
+    const ic = has ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--teal)"><path d="M5 12l5 5 9-10"/></svg>' : icon(k);
+    return '<li class="k-' + esc(k) + (x.tag === 'WARNING' ? ' warn' : '') + (L ? ' locked' : '') + (has ? ' have' : '') + '"><button class="rh" type="button"><span class="ic">' + ic + '</span><span class="rt"><b>' + esc(x.title) + '</b><small>' + (L ? lockMsg : (has ? 'Done \u00b7 ' : '') + meta(x)) + '</small></span><span class="chev"></span></button><div class="rb"><p>' + esc(x.body) + '</p><div class="src">' + (x.date ? '<span>' + esc(x.date) + '</span>' : '') + src + '</div>' + (can ? '<div><button class="check' + (has ? ' on' : '') + '" style="margin:0" type="button" data-got="' + esc(keyOf(x)) + '">' + (has ? 'Done \u2713' : 'Mark as done') + '</button></div>' : '') + '</div></li>';
   }
   const list = (arr, empty) => arr.length ? '<ul class="list">' + arr.map(row).join('') + '</ul>' : '<p class="empty">' + esc(empty || 'Nothing here yet.') + '</p>';
   const photoUrl = g => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent('GTA 6 ' + g.name.replace(/\s*\(.*?\)/g, ''));
@@ -5063,14 +5196,19 @@ li.mi .rb { padding-left: 58px; }
     bike: 'Engine and Transmission first, then Boost. Pro build kits are only at the specialist bike shop, and some parts unlock by winning races.',
     none: 'No mod shop upgrades for this one.'
   };
+  const getaway = g => { const s = g.stats; return s ? (s.speed + s.accel + s.handling) / 3 + (g.bulletproof ? 1.5 : 0) : -1; };
+  const durable = g => { const s = g.stats || {}; return (g.bulletproof ? 10 : 0) + (s.strength || 0) + (['SUV', 'Pickup'].includes(s.cls) ? .5 : 0) + (s.offroad || 0) / 20 - (g.stats ? 0 : 20); };
+  const SORTS = { name: ['A to Z'], getaway: ['Best getaway', getaway], speed: ['Fastest', g => (g.stats || {}).speed || -1], accel: ['Quickest launch', g => (g.stats || {}).accel || -1], handling: ['Best handling', g => (g.stats || {}).handling || -1], durable: ['Most durable', durable], offroad: ['Off-road', g => (g.stats || {}).offroad || -1] };
+  const SORTNOTE = { getaway: 'Getaway score = average of speed, acceleration and handling, with a big bonus for bulletproof cars.', durable: 'Bulletproof cars first. After that it\'s the game\'s Strength rating, which is 3/10 on almost every stock car, so heavier SUVs and pickups get the edge.' };
   function bars(st) {
     if (!st) return '';
     const b = (l, v) => '<span class="bar"><i>' + l + '</i><span><b style="width:' + (v * 10) + '%"></b></span><em>' + v.toFixed(1) + '</em></span>';
-    return '<span class="bars">' + b('Speed', st.speed) + b('Accel', st.accel) + b('Handling', st.handling) + '</span>';
+    return '<span class="bars">' + b('Speed', st.speed) + b('Accel', st.accel) + b('Handling', st.handling) + (st.offroad != null ? b('Off-road', st.offroad) : '') + (st.strength != null ? b('Strength', st.strength) : '') + '</span>';
   }
   function vrow(g) {
     const has = done.includes(keyOf(g)), L = locked(g), st = g.stats, vt = g.vt || 'car';
     const metaBits = [g.area, st && st.cls, st && st.drive].filter(Boolean).map(esc);
+    if (g.bulletproof) metaBits.unshift('<span style="color:var(--teal);font-weight:700">Bulletproof</span>');
     if (g.missable) metaBits.push('<span class="w">' + esc(g.missable) + '</span>');
     else if (typeof g.afterMission === 'number') metaBits.push('After mission ' + g.afterMission); else if (g.chapter) metaBits.push(esc(g.chapter));
     const lockMsg = typeof g.afterMission === 'number' ? 'After mission ' + g.afterMission + ' \u00b7 tap to reveal' : 'Unlocks in ' + esc(g.chapter || 'the story') + ' \u00b7 tap to reveal';
@@ -5199,7 +5337,9 @@ li.mi .rb { padding-left: 58px; }
         return '<li class="mi k-mission' + (isDone ? ' mdone' : '') + (g.saveBefore ? ' warn' : '') + (L ? ' locked' : '') + '"><div class="mrow">' + ck + '<button class="rh" type="button"><span class="rt"><b>' + esc(mname(m)) + (cur ? ' <span class="you">Up next</span>' : '') + '</b><small>' + (L ? 'Mission ' + m.n + ' \u00b7 ahead of you \u00b7 tap to reveal' : 'Mission ' + m.n + (isDone ? ' \u00b7 done' : '') + (fl ? ' \u00b7 ' + fl : '')) + '</small></span><span class="chev"></span></button></div><div class="rb">' + body + '</div></li>';
       }).join('') + '</ul>';
     } else {
-      h += list(ALL.filter(x => x.chapter === storyCh && x.kind === 'side').sort((a, b) => (b.tag === 'WARNING') - (a.tag === 'WARNING')), 'Nothing mapped for this chapter yet.');
+      const sideL = ALL.filter(x => x.chapter === storyCh && x.kind === 'side').sort((a, b) => done.includes(keyOf(a)) - done.includes(keyOf(b)) || (b.tag === 'WARNING') - (a.tag === 'WARNING'));
+      if (sideL.length) h += '<p class="hint" style="text-align:left">' + sideL.filter(x => done.includes(keyOf(x))).length + ' of ' + sideL.length + ' done. Open one and tap Mark as done.</p>';
+      h += list(sideL, 'Nothing mapped for this chapter yet.');
     }
     el.innerHTML = h;
   }
@@ -5212,11 +5352,14 @@ li.mi .rb { padding-left: 58px; }
     if (gfilter === 'any') vs = vs.filter(x => !x.chapter); else if (gfilter === 'story') vs = vs.filter(x => x.chapter); else if (gfilter === 'got') vs = vs.filter(x => done.includes(keyOf(x)));
     if (n) vs = vs.filter(x => [x.name, x.area || ''].concat(x.aliases || []).some(w => norm(w).includes(n)));
     const total = G.filter(x => x.type === 'vehicle'), got = total.filter(x => done.includes(keyOf(x))).length;
-    let h = sh('Garage', '<small>' + got + '/' + total.length + ' collected</small>') +
+    const open = total.filter(x => !locked(x) && x.stats);
+    const best = fn => open.slice().sort((a, b) => fn(b) - fn(a))[0];
+    const picks = [['getaway', 'Best getaway'], ['durable', 'Most durable'], ['speed', 'Fastest'], ['offroad', 'Best off-road']].map(([k, l]) => { const w = best(SORTS[k][1]); return w ? '<button class="pick" type="button" data-gs="' + k + '"><span>' + l + '</span><b>' + esc(w.name.replace(/\s*\(.*?\)/g, '')) + '</b><small>' + esc(w.area || '') + '</small></button>' : ''; }).join('');
+    let h = sh('Garage', '<small>' + got + '/' + total.length + ' collected</small>') + (picks ? '<div class="picks">' + picks + '</div>' : '') +
       '<input class="inp" id="g-q" type="search" placeholder="Find a ride: Itali, tank, Emerus…" value="' + esc(gq) + '" autocomplete="off">' +
       '<div class="seg"><button type="button" data-gf="all" aria-pressed="' + (gfilter === 'all') + '">All</button><button type="button" data-gf="any" aria-pressed="' + (gfilter === 'any') + '">Any time</button><button type="button" data-gf="story" aria-pressed="' + (gfilter === 'story') + '">Story</button><button type="button" data-gf="got" aria-pressed="' + (gfilter === 'got') + '">Mine</button></div>' +
-      '<div class="seg"><button type="button" data-gs="name" aria-pressed="' + (gsort === 'name') + '">A to Z</button><button type="button" data-gs="speed" aria-pressed="' + (gsort === 'speed') + '">Fastest</button><button type="button" data-gs="handling" aria-pressed="' + (gsort === 'handling') + '">Best handling</button></div>' +
-      '<div id="g-out">' + (vs.length ? '<ul class="list">' + vs.slice().sort((a, b) => gsort === 'name' ? a.name.localeCompare(b.name) : ((b.stats || {})[gsort] || 0) - ((a.stats || {})[gsort] || 0)).map(vrow).join('') + '</ul>' : '<p class="empty">No ride matches that yet. Scans add more every 4 hours.</p>') + '</div>';
+      '<div class="chips">' + Object.keys(SORTS).map(k => '<button class="chip" type="button" data-gs="' + k + '" aria-pressed="' + (gsort === k) + '">' + SORTS[k][0] + '</button>').join('') + '</div>' + (SORTNOTE[gsort] ? '<p class="hint" style="text-align:left">' + SORTNOTE[gsort] + '</p>' : '') +
+      '<div id="g-out">' + (vs.length ? '<ul class="list">' + vs.slice().sort((a, b) => gsort === 'name' ? a.name.localeCompare(b.name) : SORTS[gsort][1](b) - SORTS[gsort][1](a)).map(vrow).join('') + '</ul>' : '<p class="empty">No ride matches that yet. Scans add more every 4 hours.</p>') + '</div>';
     const other = G.filter(x => x.type !== 'vehicle');
     if (other.length && !n) h += sh('Unique guns and items') + '<div class="grid2">' + other.map(gcard).join('') + '</div>';
     el.innerHTML = h;
