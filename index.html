@@ -5746,9 +5746,8 @@ li.have:not(.vrow) .rt b, li.have:not(.vrow) .rt small { opacity: .6; }
         '<div class="src"><a href="' + esc(photoUrl(c)) + '" target="_blank" rel="noopener">See photos</a>' + (c.sources || []).map(x => '<a href="' + esc(safe(x.url)) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>').join('') + '</div>' +
         '<div><button class="check' + (has ? ' on' : '') + '" style="margin:0" type="button" data-got="' + esc(rKey(c)) + '">' + (has ? 'Delivered \u2713' : 'Mark delivered') + '</button></div></div></li>'; };
     const todo = cs.filter(c => !done.includes(rKey(c))), fin = cs.filter(c => done.includes(rKey(c)));
-    return '<div class="guide" style="background:var(--card);border:1px solid var(--line)"><b>' + g + ' of ' + RANDY.cars.length + ' delivered</b><span>' + esc(RANDY.how) + '</span><span>' + esc(RANDY.reward) + '</span></div>' +
-      (cs.length ? '<ul class="list" style="margin-top:12px">' + todo.concat(fin).map(row).join('') + '</ul>' : '<p class="empty">No car on Randy\'s list matches that.</p>') +
-      '<p class="hint" style="text-align:left;margin-top:10px">' + esc(RANDY.note) + '</p>';
+    return '<div class="guide" style="background:var(--card);border:1px solid var(--line)"><b>' + g + ' of ' + RANDY.cars.length + ' delivered</b></div>' +
+      (cs.length ? '<ul class="list" style="margin-top:12px">' + todo.concat(fin).map(row).join('') + '</ul>' : '<p class="empty">No car on Randy\'s list matches that.</p>');
   }
 
   // ---------- GARAGE ----------
